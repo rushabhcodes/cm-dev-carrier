@@ -84,6 +84,8 @@ The diagram is conceptual. USB host and recovery must be mutually exclusive wher
 - Check connector coplanarity, assembly process, mating height, module insertion/removal, mounting screw keepouts, wireless antenna clearance, cable access and cooling.
 - Use labeled, accessible test points for rails, ground, UART, boot and enable signals. Provide a safe way to measure module current without unintentionally leaving its supply open.
 
+See [candidate BOM and cost screening](research/bom-sourcing.md), [CSV](research/bom-candidates.csv), and [standalone buck design input](research/buck-design.md). The 3 A module current is a power-budget allocation only: confirm the actual mating connector current rating before wiring or powering a module.
+
 ## Initial component candidates
 
 These are research starting points, not approved BOM entries. Verify exact orderable MPN, datasheet, package, symbol, footprint, JLCPCB/LCSC code, price and stock before committing to any part.
@@ -94,12 +96,12 @@ These are research starting points, not approved BOM entries. Verify exact order
 | USB-C PD sink | STUSB4500 preferred candidate; require programmed 15 V / 3 A contract and independent protection; CH224K is an alternative only if gating behavior is verified |
 | 5 V regulator | [TI TPS56637](https://www.ti.com/product/TPS56637) or alternative; confirm worst-case load, layout and thermal performance |
 | USB 2.0 hub | Microchip USB2514B or a well-stocked two-port equivalent; verify configuration, clock and power switching |
-| USB 2.0 switch | TI TS3USB3000 preferred candidate with powered-off isolation; verify Ioff with flash cable attached |
+| USB 2.0 switch | TI TS3USB221ERSER preferred candidate; datasheet Ioff specified with VCC=0; validate complete off-state behavior |
 | USB-to-UART | WCH CH340C candidate with two independent fixed-direction, power-off-safe translators; confirm module console pinmux |
 | USB port protection | TI TPS2553 or equivalent current-limited switch, suitable ESD protection and VBUS sensing |
 | Remaining parts | USB-C connectors, host connectors, Ethernet MagJack, microSD socket, passives, switches, LEDs, current-sense components and fan connector |
 
-Use [JLCSearch](https://jlcsearch.tscircuit.com/) and [JLCPCB's parts library](https://jlcpcb.com/parts) for availability and cost. Prefer well-stocked alternatives and validate inventory for a 200-board run (at least 400 module connectors, plus assembly attrition). Record alternatives and any extended-part/setup costs. No supplier stock or live manufacturing prices have been confirmed for this BOM.
+Use [JLCSearch](https://jlcsearch.tscircuit.com/) and [JLCPCB's parts library](https://jlcpcb.com/parts) for availability and cost. Prefer well-stocked alternatives and validate inventory for a 200-board run (at least 400 module connectors, plus assembly attrition). Record alternatives and any extended-part/setup costs. Indexed catalog stock and reference prices for selected candidates are documented separately; actual JLC assembly availability and manufacturing quotes remain unconfirmed.
 
 ## Market and cost targets
 
@@ -165,4 +167,4 @@ Do not advertise module compatibility until physical tests pass for that module.
 - [Raspberry Pi USB boot tooling](https://github.com/raspberrypi/usbboot)
 - [tsCircuit documentation](https://docs.tscircuit.com/)
 
-**Next implementation milestone:** reviewed compatibility matrix, power and USB architecture before schematic wiring. Keep all changes in `rushabhcodes/cm-dev-carrier` while the design is being evaluated.
+**Next implementation milestone:** capture and verify an isolated buck power-supply schematic, then resolve connector-current and module compatibility gates before wiring the module. Keep all changes in `rushabhcodes/cm-dev-carrier` while the design is being evaluated.
