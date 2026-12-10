@@ -26,6 +26,8 @@ CM4 and CM5 share two 100-pin board-to-board connectors and the 55 × 40 mm modu
 
 Before connecting any signals, create a 200-contact compatibility matrix with CM4, CM5 and the exact RK3566 module revision, including pin number, signal, direction, voltage, required pull state, and carrier treatment (connected, NC, isolated or optional population). Pay particular attention to power/ground, GPIO voltage selection, boot/reset controls, SD, USB role selection, reserved pins and CM5-specific functions. Do not drive unknown or repurposed pins. Validate connector orientation and mating height against reference CAD and manufacturer drawings.
 
+See the [preliminary 200-contact compatibility audit](research/compatibility.md) and [pin matrix](research/pin-matrix.csv). Native Ethernet is Pi-only for the current RK3566 revision; RK networking uses USB. RK recovery, GPIO reference, UART mux and power controls are blocked on module-specific review.
+
 ## V1 feature targets
 
 | Subsystem | Proposed specification |
@@ -145,7 +147,7 @@ Order 2–5 prototypes initially, subject to approval. Collect comparable fabric
 | CM4 Lite | microSD image boots reliably; repeat power cycles |
 | RK3566 | Verified module-specific boot/recovery, console and supported interfaces on exact hardware revision |
 | USB | Host devices enumerate and transfer data; recovery mode works independently; current-limit behavior checked |
-| Networking | Expected Ethernet link and sustained data transfer without link instability |
+| Networking | Pi: native Ethernet link and transfer test; RK: compatible USB Ethernet adapter test |
 | GPIO | Safe levels and basic supported GPIO, UART, I2C/SPI smoke tests |
 | Thermal/mechanical | Safe temperatures under sustained load; accessible connectors, correct module fit and cooling |
 | CM5 (secondary) | Repeat relevant tests on CM5/eMMC and Lite only after electrical compatibility is proven |
