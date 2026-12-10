@@ -39,8 +39,8 @@ See the [preliminary 200-contact compatibility audit](research/compatibility.md)
 | USB peripherals | Two USB 2.0 host ports via a hub; independently current-limited 5 V downstream power |
 | Ethernet | Gigabit Ethernet RJ45 with compatible magnetics and ESD protection where the module exposes the necessary interface |
 | Storage | On-module eMMC; microSD socket for supported Lite/removable-storage variants |
-| GPIO | Raspberry Pi-style 40-pin header targeting 3.3 V logic; expose only verified common signals |
-| Diagnostics | Power/status LEDs, labeled test points, removable current-measurement shunt or header and documented voltage checks |
+| GPIO | Raspberry Pi-style 40-pin footprint; expose only verified module voltage domains, 5 V header power disconnected by default |
+| Diagnostics | Power/status LEDs, labeled test points, permanent Kelvin current-measurement shunt and optional monitor and documented voltage checks |
 | Controls | Clearly labeled boot/recovery and power controls; avoid assuming identical CM4/CM5/RK3566 reset semantics |
 | Mechanical | Approx. 85 × 65 mm target, four-layer PCB, accessible ports, mounting holes, heatsink/antenna keepouts and optional fan provision |
 | Software | Module-specific boot/recovery documentation, headless bring-up and interface smoke tests |
@@ -50,6 +50,8 @@ Prioritize debug access, power diagnostics and flashing over the number of conne
 ### Out of scope
 
 HDMI, MIPI camera/display interfaces, PCIe/NVMe, USB 3.0, high-power USB PD output, PoE, multi-module cluster carriers, custom compute module design and external DDR routing. Revisit only if a validated use case requires them.
+
+See the [V1 electrical architecture](research/electrical-architecture.md) and [5 V power budget](research/power-budget.csv) for power gating, USB mode interlocks, GPIO voltage selection, recovery and review requirements.
 
 ## Proposed architecture
 
@@ -89,11 +91,11 @@ These are research starting points, not approved BOM entries. Verify exact order
 | Function | Candidate / direction |
 | --- | --- |
 | Board-to-board connectors (2 per PCB) | Reference-design-compatible 100-pin mating connectors; verify exact height and orientation against module CAD |
-| USB-C PD sink | WCH CH224K or equivalent; verify contract/status behavior and protection design |
+| USB-C PD sink | STUSB4500 preferred candidate; require programmed 15 V / 3 A contract and independent protection; CH224K is an alternative only if gating behavior is verified |
 | 5 V regulator | [TI TPS56637](https://www.ti.com/product/TPS56637) or alternative; confirm worst-case load, layout and thermal performance |
 | USB 2.0 hub | Microchip USB2514B or a well-stocked two-port equivalent; verify configuration, clock and power switching |
-| USB 2.0 switch | TI TS3USB221E or equivalent; verify bandwidth, voltage domains and default state |
-| USB-to-UART | WCH CH340C or equivalent; verify IO levels and driver support |
+| USB 2.0 switch | TI TS3USB3000 preferred candidate with powered-off isolation; verify Ioff with flash cable attached |
+| USB-to-UART | WCH CH340C candidate with two independent fixed-direction, power-off-safe translators; confirm module console pinmux |
 | USB port protection | TI TPS2553 or equivalent current-limited switch, suitable ESD protection and VBUS sensing |
 | Remaining parts | USB-C connectors, host connectors, Ethernet MagJack, microSD socket, passives, switches, LEDs, current-sense components and fan connector |
 
