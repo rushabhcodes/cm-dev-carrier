@@ -19,13 +19,13 @@ type PassivePlacement = {
 }
 
 const resistors: readonly PassivePlacement[] = [
-  { name: "R31", value: "1k", footprint: "1206", x: -31.0, y: -33, schX: -14, schY: 5 },
-  { name: "R32", value: "1k", footprint: "1206", x: -22.8, y: -36.7, schX: -8, schY: 5 },
+  { name: "R31", value: "1k", footprint: "1206", x: -34, y: -40.7, schX: -14, schY: 5 },
+  { name: "R32", value: "1k", footprint: "1206", x: -23, y: -40, schX: -8, schY: 5 },
   { name: "R33", value: "10k", footprint: "0603", x: -29.2, y: -28.8, schX: -12, schY: -6 },
   { name: "R34", value: "100k", footprint: "0603", x: -28.2, y: -25.3, schX: -5, schY: 5 },
   { name: "R35", value: "56k", footprint: "0603", x: -24.8, y: -25.3, schX: -5, schY: 2 },
-  { name: "R36", value: "133k", footprint: "0603", x: -28, y: -25.8, schX: -2, schY: 5 },
-  { name: "R37", value: "33k", footprint: "0603", x: -24.7, y: -25.8, schX: -2, schY: 2 },
+  { name: "R36", value: "133k", footprint: "0603", x: -29.85, y: -27.05, schX: -2, schY: 5 },
+  { name: "R37", value: "33k", footprint: "0603", x: -30.85, y: -18.35, schX: -2, schY: 2 },
   { name: "R38", value: "100k", footprint: "0603", x: -21.7, y: -28.4, schX: 7.5, schY: 3.5 },
   { name: "R39", value: "10k", footprint: "0603", x: -18.6, y: -28.4, schX: 7.5, schY: 1.8 },
   { name: "R40", manufacturerPartNumber: "CR0603F130KP05Z", jlcpcb: "C881159", value: "130k", footprint: "0603", x: -14.5, y: -33.3, schX: 6, schY: 5 },
@@ -36,12 +36,12 @@ const resistors: readonly PassivePlacement[] = [
 ]
 
 const capacitors: readonly (PassivePlacement & { rating: string })[] = [
-  { name: "C34", value: "4.7uF", rating: "50V", footprint: "1210", x: -35, y: -26, schX: -17, schY: 5 },
+  { name: "C34", value: "4.7uF", rating: "50V", footprint: "1210", x: -29, y: -40, schX: -17, schY: 5 },
   { name: "C35", value: "1uF", rating: "50V", footprint: "0603", x: -32.2, y: -30.3, schX: -17, schY: 2 },
   { name: "C36", value: "1uF", rating: "16V", footprint: "0603", x: -29.6, y: -37.2, schX: -12, schY: 5 },
   { name: "C37", value: "1uF", rating: "16V", footprint: "0603", x: -25.8, y: -37.2, schX: -10, schY: 5 },
   { name: "C38", value: "100nF", rating: "50V", footprint: "0603", x: -23, y: -34.4, schX: 6, schY: -5 },
-  { name: "C39", value: "1uF", rating: "50V", footprint: "0603", x: -18.4, y: -34.6, schX: 16, schY: 3 },
+  { name: "C39", value: "1uF", rating: "50V", footprint: "0603", x: -21.5, y: -37.4, schX: 16, schY: 3 },
   { name: "C40", manufacturerPartNumber: "CC0603KRX7R9BB332", jlcpcb: "C107088", value: "3.3nF", rating: "50V", footprint: "0603", x: -20, y: -35.4, schX: 8.5, schY: -5 },
   { name: "C41", value: "1nF", rating: "50V", footprint: "0603", x: -23.8, y: -32.1, schX: 11, schY: -5 },
 ]
@@ -98,23 +98,23 @@ export function PdInput() {
       />
       {/* A released open-drain output enables its MOSFET to pull eFuse EN low. */}
       <AO3400A name="Q3" pcbX={-25.4} pcbY={-28} schX={-5} schY={-2} />
-      <AO3400A name="Q4" layer="bottom" pcbX={-26} pcbY={-22.7} schX={-2} schY={-2} />
+      <AO3400A name="Q4" pcbX={-31} pcbY={-21.2} schX={-2} schY={-2} />
       <PESD24VS1UL_315 name="D1" pcbX={-32.2} pcbY={-34} schX={-19} schY={-3} />
       <PESD24VS1UL_315 name="D2" pcbX={-32.2} pcbY={-35.8} schX={-19} schY={-5.5} />
       <SMBJ20A name="D3" pcbX={-35.3} pcbY={-25.4} schX={-19} schY={5} />
       <connector
-        name="J13" doNotPlace footprint="pinrow5_p2.54mm" pcbX={-26.5} pcbY={-40.3} schX={-8} schY={-6}
+        name="J13" doNotPlace footprint="pinrow5_p2.54mm" pcbX={-20} pcbY={33} schX={-8} schY={-6}
         pinLabels={{ pin1: "GND", pin2: "SCL", pin3: "SDA", pin4: "RESET", pin5: "PG" }}
       />
       <testpoint name="TP2" doNotPlace footprintVariant="pad" pcbX={-12.6} pcbY={-28.1} schX={16} schY={0} />
       {resistors.map(({ name, value, footprint, x, y, schX, schY, manufacturerPartNumber, jlcpcb }) => (
         <Fragment key={name}>
-          <resistor name={name} manufacturerPartNumber={manufacturerPartNumber} supplierPartNumbers={jlcpcb ? { jlcpcb: [jlcpcb] } : undefined} resistance={value} tolerance="1%" layer={name === "R31" || name === "R32" || name === "R36" || name === "R37" || name === "R42" || name === "R43" ? "bottom" : "top"} footprint={footprint} pcbX={x} pcbY={y} schX={schX} schY={schY} schRotation={270} />
+          <resistor name={name} manufacturerPartNumber={manufacturerPartNumber} supplierPartNumbers={jlcpcb ? { jlcpcb: [jlcpcb] } : undefined} resistance={value} tolerance="1%" footprint={footprint} pcbX={x} pcbY={y} schX={schX} schY={schY} schRotation={270} />
         </Fragment>
       ))}
       {capacitors.map(({ name, value, rating, footprint, x, y, schX, schY, manufacturerPartNumber, jlcpcb }) => (
         <Fragment key={name}>
-          <capacitor name={name} manufacturerPartNumber={manufacturerPartNumber} supplierPartNumbers={jlcpcb ? { jlcpcb: [jlcpcb] } : undefined} capacitance={value} layer={name === "C34" || name === "C39" ? "bottom" : "top"} maxVoltageRating={rating} footprint={footprint} pcbX={x} pcbY={y} schX={schX} schY={schY} schRotation={270} />
+          <capacitor name={name} manufacturerPartNumber={manufacturerPartNumber} supplierPartNumbers={jlcpcb ? { jlcpcb: [jlcpcb] } : undefined} capacitance={value} maxVoltageRating={rating} footprint={footprint} pcbX={x} pcbY={y} schX={schX} schY={schY} schRotation={270} />
         </Fragment>
       ))}
       {Object.entries(powerNets).map(([net, pins]) => (

@@ -22,17 +22,17 @@ export function UsbHostPort() {
   return (
     <schematicsheet name="CM4_USB_Host_Port" displayName="CM4 USB 2.0 host port" sheetIndex={7}>
       <A_676430910 name="J10" pcbX={9} pcbY={31.2} pcbRotation={180} schX={10} schY={0} />
-      <TPS2553DBVR name="U13" noConnect={["pin4"]} layer="bottom" pcbX={10} pcbY={34} schX={-7} schY={0} />
-      <USBLC6_2SC6 name="U19" layer="bottom" pcbX={9} pcbY={25.9} schX={4} schY={0} />
-      <CL05B104KB54PNC name="C26" schOrientation="vertical" layer="bottom" pcbX={9} pcbY={36.9} schX={-12} schY={2} />
-      <CL05B104KB54PNC name="C27" schOrientation="vertical" layer="bottom" pcbX={12.3} pcbY={26.6} schX={-2.5} schY={2} />
-      <RYHV10V150UF6_5 name="C30" schRotation={270} layer="bottom" pcbX={19} pcbY={38.5} schX={0.5} schY={2} />
+      <TPS2553DBVR name="U13" noConnect={["pin4"]} pcbX={-3} pcbY={34} schX={-7} schY={0} />
+      <USBLC6_2SC6 name="U19" pcbX={-1.35} pcbY={29.9} schX={4} schY={0} />
+      <CL05B104KB54PNC name="C26" schOrientation="vertical" pcbX={-4} pcbY={36.5} schX={-12} schY={2} />
+      <CL05B104KB54PNC name="C27" schOrientation="vertical" pcbX={-4.35} pcbY={29.2} schX={-2.5} schY={2} />
+      <RYHV10V150UF6_5 name="C30" schRotation={270} pcbX={23} pcbY={38.5} schX={0.5} schY={2} />
       <resistor
         name="R23" resistance="43.2k" tolerance="1%" footprint="0402" manufacturerPartNumber="RC0402FR-0743K2L"
-        layer="bottom" pcbX={12} pcbY={36.8} schX={-4.8} schY={-2.6}
+        pcbX={-6.5} pcbY={34} schX={-4.8} schY={-2.6}
       />
       {/* Hold the active-high power switch off while the mode logic is unpowered. */}
-      <resistor name="R24" resistance="10k" footprint="0402" layer="bottom" pcbX={5.5} pcbY={37.1} schX={-12} schY={-2} />
+      <resistor name="R24" resistance="10k" footprint="0402" pcbX={-6.5} pcbY={36} schX={-12} schY={-2} />
       {Object.entries(hostNets).flatMap(([net, pins]) => pins.map((pin) => (
         <Fragment key={pin}><trace from={pin} to={`net.${net}`} /></Fragment>
       )))}

@@ -29,7 +29,7 @@ The carrier provides a bench platform for powering a CM4, flashing an OS, readin
 | GPIO | Raspberry Pi-style 40-pin footprint; expose only verified module voltage domains, 5 V header power disconnected by default |
 | Diagnostics | Power/status LEDs, labeled test points, permanent Kelvin current-measurement shunt and documented voltage checks |
 | Controls | Clearly labeled CM4 boot, recovery and power controls |
-| Mechanical | 85 × 86 mm, four-layer PCB, accessible ports, mounting holes, heatsink/antenna keepouts and optional fan provision |
+| Mechanical | 85 × 86 mm, four-layer PCB with top-side-only assembly, accessible ports, mounting holes, heatsink/antenna keepouts and optional fan provision |
 | Software | Module-specific boot/recovery documentation, headless bring-up and interface smoke tests |
 
 Prioritize debug access, power diagnostics and flashing over the number of connectors. Size, connector choices and the power architecture are design targets, not frozen dimensions or guaranteed capabilities.
@@ -144,7 +144,7 @@ The default tscircuit entry point is `index.circuit.tsx`. Run `npm run build` to
 
 The serial console has a dedicated USB-C port at J6. Its USB VBUS powers an AP2112K regulator and a 3.3 V CH340C bridge. A TXU0202 carries one UART direction per channel and isolates the outputs when either supply is absent. R10 links CM4 GPIO14 (TX) to bridge RX for receive-only logging. R9 links bridge TX to CM4 GPIO15 (RX). R10 is fitted for receive-only logging. R9 ships open. Verify boot logging with the CM4 UART configured, and validate power-off isolation on both sides before release.
 
-CM4 Lite storage uses the underside microSD socket J7, the same six SD signal connections as Raspberry Pi’s reference board, and an RT9742 load switch. The 12 kΩ pull-up enables card power for boot. The CM4 can then disable the card using SD_PWR_ON. A TPD6E004 clamps the six signals, and the card and protection circuitry use the CM4-derived 3.3 V supply. SD card detection and SD_VDD_OVERRIDE are left open. The socket faces the left board edge from the underside. Card insertion clearance and signal timing still need validation.
+CM4 Lite storage uses the top-side microSD socket J7, the same six SD signal connections as Raspberry Pi’s reference board, and an RT9742 load switch. The 12 kΩ pull-up enables card power for boot. The CM4 can then disable the card using SD_PWR_ON. A TPD6E004 clamps the six signals, and the card and protection circuitry use the CM4-derived 3.3 V supply. SD card detection and SD_VDD_OVERRIDE are left open. The socket faces the left board edge. Card insertion clearance and signal timing still need validation.
 
 The CM4 Ethernet sheet maps all four PHY pairs to a HanRun HR911130A 1:1 Gigabit MagJack. It uses two ground-referenced ESD arrays, a 100 nF bypass for the jack’s shared PHY center tap, and two active-low LEDs. The jack faces the right board edge and does not expose PoE power pins. Verify EMC performance, placement, 100 Ω differential impedance, and intra-pair length matching before fabrication. [HanRun HR911130A datasheet](https://datasheet.lcsc.com/datasheet/pdf/d9b1e130e54a44fe9872ced55aa393e4.pdf)
 

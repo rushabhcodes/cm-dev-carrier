@@ -25,7 +25,7 @@ export function MicroSd() {
     <schematicsheet name="CM4_Lite_Storage" displayName="CM4 Lite microSD" sheetIndex={3}>
       <TF_01A
         name="J7"
-        layer="bottom"
+
         noConnect={["pin9"]}
         pcbX={-32.7}
         pcbY={13}
@@ -33,11 +33,11 @@ export function MicroSd() {
         schX={7}
         schY={0}
       />
-      <RT9742GGJ5 name="U7" layer="bottom" noConnect={["pin3"]} pcbX={-22.9} pcbY={19.45} schX={-2} schY={4} />
-      <TPD6E004RSER name="U8" layer="bottom" pcbX={-23.5} pcbY={12} schX={-2} schY={-1} />
+      <RT9742GGJ5 name="U7" noConnect={["pin3"]} pcbX={-22.9} pcbY={19.45} schX={-2} schY={4} />
+      <TPD6E004RSER name="U8" pcbX={-23.5} pcbY={12} schX={-2} schY={-1} />
       <resistor
         name="R11"
-        layer="bottom"
+
         resistance="12k"
         footprint="0603"
         manufacturerPartNumber="RC0603FR-0712KL"
@@ -47,9 +47,9 @@ export function MicroSd() {
         schY={4}
         schRotation={270}
       />
-      <capacitor name="C9" layer="bottom" capacitance="10uF" footprint="0805" manufacturerPartNumber="GRM21BR71A106KE51L" pcbX={-24} pcbY={15.1} schX={2.5} schY={4} schRotation={270} />
-      <CL05B104KB54PNC name="C10" layer="bottom" pcbX={-23.4} pcbY={9.2} schX={-5.8} schY={-1.5} schRotation={270} />
-      <CL05B104KB54PNC name="C11" layer="bottom" pcbX={-20.1} pcbY={22} schX={-9} schY={4} schRotation={270} />
+      <capacitor name="C9" capacitance="10uF" footprint="0805" manufacturerPartNumber="GRM21BR71A106KE51L" pcbX={-24} pcbY={15.1} schX={2.5} schY={4} schRotation={270} />
+      <CL05B104KB54PNC name="C10" pcbX={-23.4} pcbY={9.2} schX={-5.8} schY={-1.5} schRotation={270} />
+      <CL05B104KB54PNC name="C11" pcbX={-20.1} pcbY={22} schX={-9} schY={4} schRotation={270} />
 
       {Object.entries(sdConnections).map(([net, pins]) => (
         <Fragment key={net}>
