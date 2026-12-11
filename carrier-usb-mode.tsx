@@ -26,8 +26,9 @@ export function UsbMode() {
     <schematicsheet name="USB_Mode" displayName="USB mode interlock" sheetIndex={5}>
       <connector
         name="J9"
-        manufacturerPartNumber="61300211121"
-        footprint="pinrow2_p2.54mm"
+        manufacturerPartNumber="TSW-102-07-L-S"
+        supplierPartNumbers={{ jlcpcb: ["C7365746"] }}
+        footprint="pinrow2_p2.54mm_id1.02mm"
         pinLabels={{ pin1: "CM4_3V3", pin2: "HOST_MODE" }}
         pcbX={34}
         pcbY={33}
@@ -37,6 +38,7 @@ export function UsbMode() {
       <chip
         name="U16"
         manufacturerPartNumber="SN74LVC2G04DBVR"
+        supplierPartNumbers={{ jlcpcb: ["C19829671"] }}
         footprint="sot23_6"
         pinAttributes={{ pin2: { requiresGround: true }, pin5: { requiresPower: true } }}
         pinLabels={{ pin1: "MODE_IN", pin2: "GND", pin3: "VBUS_ABSENT_IN", pin4: "VBUS_PRESENT_OUT", pin5: "VCC", pin6: "RECOVERY_MODE_OUT" }}
@@ -47,7 +49,8 @@ export function UsbMode() {
       />
       <chip
         name="U17"
-        manufacturerPartNumber="SN74LVC11APWR"
+        manufacturerPartNumber="SN74LVC11APWR-TP"
+        supplierPartNumbers={{ jlcpcb: ["C54561940"] }}
         footprint="tssop14_p0.65mm"
         pinAttributes={{ pin7: { requiresGround: true }, pin14: { requiresPower: true } }}
         pinLabels={{
@@ -64,7 +67,8 @@ export function UsbMode() {
       />
       <chip
         name="U18"
-        manufacturerPartNumber="SN74LVC1G02DBVR"
+        manufacturerPartNumber="74LVC1G02GV"
+        supplierPartNumbers={{ jlcpcb: ["C41348122"] }}
         footprint="sot23_5"
         pinAttributes={{ pin3: { requiresGround: true }, pin5: { requiresPower: true } }}
         pinLabels={{ pin1: "HOST_ACTIVE_IN", pin2: "RECOVERY_ACTIVE_IN", pin3: "GND", pin4: "MUX_DISABLE", pin5: "VCC" }}

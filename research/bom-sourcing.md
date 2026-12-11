@@ -76,3 +76,19 @@ The one-port design removes 33 fitted components from the two-port schematic, om
 The five line items total $4.79 per board. Deducting them from the prior $31.00 packaged estimate gives an indicative **$26.21 per board**. This comparison holds the other line items constant. It excludes any new R10 cost, any further savings from the removed parts or placements, and any changes to feeder, stock, or order pricing. It mixes catalog and draft-quote prices. Obtain a revised quote against the latest hosted Gerbers and assembly data before treating the estimate as a production cost. At $39 retail, the planning estimate implies about 33% gross margin and a first-100 loss of about $2,021 at the prior selling and launch cost assumptions.
 
 Compare a regulated 5 V version separately. The existing J3 and R55 path is for bench bring-up and bypasses the USB-C PD protection. A 5 V production design could omit the PD and buck sections after specifying an input connector, supply, cable, and 5 V protection. The single-port power budget allocates 4.5 A including margin. Include any bundled supply and protection in that comparison.
+
+## Top-side assembly catalog checks
+
+Seven of the original eight omitted placements use the JLCPCB catalog parts below. The UART translator replacement covers the remaining function. The public part pages list these quantities as overseas stock. Confirm assembly allocation and attrition quantities in the quote.
+
+| Ref | Part | Listed stock | Design check |
+| --- | --- | ---: | --- |
+| J4, J9 | Samtec TSW-102-07-L-S, C7365746 | 4,191 | Straight 1×2 header at 2.54 mm pitch. Set the existing footprint's finished hole target to the drawing's 1.02 mm recommendation. |
+| U9, U10 | TI TPD4E05U06DQAR, C138714 | 29,622 | Exact designed device and package. |
+| U16 | Tech Public SN74LVC2G04DBVR, C19829671 | 4,476 | SOT-23-6 dual inverter, 3.3 V operation and matching pin mapping. The listing uses the same part number as the TI device. |
+| U17 | Tech Public SN74LVC11APWR-TP, C54561940 | 2,349 | TSSOP-14 triple 3-input AND gate with matching pin assignment and 3.3 V operation. |
+| U18 | Tech Public 74LVC1G02GV, C41348122 | 1,886 | SOT-23-5 two-input NOR with matching pin assignment and 3.3 V operation. |
+
+U5 and U25 use TI SN74LVC1T45DBVR (C7843), with 177,148 listed in JLCPCB overseas stock. Each translator has its direction tied to its source-side VCCA. U5 carries CM4 TX to the USB bridge, and U25 carries USB bridge TX to the optional R9 link. Each port goes high impedance when either supply is at ground. Both translators have bypass capacitors on each supply and input pull-ups to hold UART idle high. Confirm JLCPCB allocation for 200 pieces plus attrition at 100 boards. [TI datasheet](https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf) · [JLCPCB part](https://jlcpcb.com/partdetail/C7843)
+
+Pilot validation should verify the USB role interlock with the sourced logic gates, including power-up and recovery VBUS behavior.

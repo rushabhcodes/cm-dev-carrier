@@ -28,6 +28,7 @@ function EthernetClamp({ name, pcbX, pcbY, schY }: { name: string; pcbX: number;
     <chip
       name={name}
       manufacturerPartNumber="TPD4E05U06DQAR"
+      supplierPartNumbers={{ jlcpcb: ["C138714"] }}
       pinLabels={{ pin1: "D1_P", pin2: "D1_N", pin3: "GND_A", pin4: "D2_P", pin5: "D2_N", pin6: "NC6", pin7: "NC7", pin8: "GND_B", pin9: "NC9", pin10: "NC10" }}
       pinAttributes={{ pin3: { requiresGround: true }, pin8: { requiresGround: true } }}
       noConnect={["pin6", "pin7", "pin9", "pin10"]}

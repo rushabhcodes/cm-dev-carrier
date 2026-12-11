@@ -152,8 +152,9 @@ export default function Carrier() {
         />
         <connector
           name="J4"
-          manufacturerPartNumber="61300211121"
-          footprint="pinrow2_p2.54mm"
+          manufacturerPartNumber="TSW-102-07-L-S"
+          supplierPartNumbers={{ jlcpcb: ["C7365746"] }}
+          footprint="pinrow2_p2.54mm_id1.02mm"
           pinLabels={{ pin1: "nRPIBOOT", pin2: "GND" }}
           pcbX={-10}
           pcbY={31}
@@ -168,8 +169,8 @@ export default function Carrier() {
           padShape="rect"
           width={1.8}
           height={2.8}
-          pcbX={-22}
-          pcbY={-8.9}
+          pcbX={-21.8}
+          pcbY={-10.9}
           schX={-6}
           schY={4}
         />
