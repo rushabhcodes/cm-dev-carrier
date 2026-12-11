@@ -79,7 +79,7 @@ export function UsbDebug() {
       <resistor name="R7" resistance="5.1k" manufacturerPartNumber="RC0603FR-075K1L" footprint="0603" pcbX={-31.25} pcbY={-2.65} schX={-10} schY={-1} schRotation={270} />
       <resistor name="R8" resistance="47k" footprint="0603" pcbX={-28} pcbY={-8.1} schX={3.5} schY={5.5} schRotation={270} />
       <resistor name="R9" resistance="0" doNotPlace footprint="0603" pcbX={-22.6} pcbY={1.8} schX={11.5} schY={1.5} />
-      <resistor name="R10" resistance="0" doNotPlace footprint="0603" pcbX={-22.6} pcbY={4.05} schX={11.5} schY={-0.5} />
+      <resistor name="R10" resistance="0" footprint="0603" pcbX={-22.6} pcbY={4.05} schX={11.5} schY={-0.5} />
 
       <capacitor name="C3" capacitance="2.2uF" footprint="0805" manufacturerPartNumber="GRM21BR71C225KA12L" pcbX={-38} pcbY={-6.3} schX={-11} schY={-6} schRotation={270} />
       <capacitor name="C4" capacitance="2.2uF" footprint="0805" manufacturerPartNumber="GRM21BR71C225KA12L" pcbX={-31} pcbY={-5.5} schX={-5} schY={-6} schRotation={270} />

@@ -1,7 +1,6 @@
 load,allocated_5v_a,basis
-"Compute module (includes module-powered IO and SD)","3.00","Power-system allocation only; CM5 datasheet up to 2.5 A; RK peak and mating connector current qualification unresolved"
-"USB host port 1","0.50","Nominal configured USB2 device allocation; separate current limit"
-"USB host port 2","0.50","Nominal configured USB2 device allocation; separate current limit"
-"Carrier logic, hub, indicators","0.30","5 V equivalent estimate; confirm regulator losses"
+"Compute module (includes module-powered IO and SD)","3.00","CM4 power-system allocation; verify startup, peak current and mating connector temperature"
+"USB host port","0.50","Nominal configured USB2 device allocation; TPS2553 current limit"
+"Carrier logic and indicators","0.30","5 V equivalent estimate; confirm regulator losses"
 "Optional 5 V fan","0.20","Provisional allowance; confirm startup"
 "Unallocated margin","0.50","Reserved for tolerances/transients; not a guaranteed auxiliary output"

@@ -3,7 +3,7 @@ import { GpioHeader, gpioModuleNets } from "./carrier-gpio"
 import { PowerDiagnostics } from "./carrier-diagnostics"
 import { CarrierBuck } from "./carrier-buck"
 import { PdInput } from "./carrier-pd-input"
-import { UsbHostHub, UsbHostPorts } from "./carrier-usb-host"
+import { UsbHostPort } from "./carrier-usb-host"
 import { UsbMode } from "./carrier-usb-mode"
 import { Ethernet } from "./carrier-ethernet"
 import { MicroSd } from "./carrier-microsd"
@@ -210,8 +210,7 @@ export default function Carrier() {
       <UsbMode />
       <MicroSd />
       <Ethernet />
-      <UsbHostHub />
-      <UsbHostPorts />
+      <UsbHostPort />
       <PdInput />
       <CarrierBuck />
       <GpioHeader />

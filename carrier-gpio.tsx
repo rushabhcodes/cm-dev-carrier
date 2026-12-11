@@ -32,6 +32,7 @@ export function GpioHeader() {
     <schematicsheet name="Carrier_GPIO" displayName="Raspberry Pi 40-pin GPIO header" sheetIndex={10}>
       <connector
         name="J14"
+        doNotPlace
         manufacturerPartNumber="TSW-120-07-G-D"
         pcbX={6}
         pcbY={-39.5}
