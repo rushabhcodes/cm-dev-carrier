@@ -25,6 +25,6 @@ jobs:
         with:
           name: carrier-schematic
           path: |
-            dist/carrier/circuit.json
-            dist/carrier/schematic.pdf
+            dist/index/circuit.json
+            dist/index/schematic.pdf
           if-no-files-found: error

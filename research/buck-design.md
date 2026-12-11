@@ -26,7 +26,7 @@ Pin numbers from datasheet Figure 17: EN 1, FB 2, AGND 3, PG 4, NC 5, SW 6, BOOT
 
 ## Bench PCB
 
-The [tsCircuit source](../index.circuit.tsx) uses J1 for current-limited 15 V input, J2 for an electronic load, and J3 for 3.3 V enable, independent 3.3 V PG pull-up supply, PG readback, and ground. The EN pulldown holds the converter off when the control input is open. Keep the control and pull-up sources referenced to circuit ground and review their sequencing before applying power.
+The [tsCircuit source](../buck-bench.circuit.tsx) uses J1 for current-limited 15 V input, J2 for an electronic load, and J3 for 3.3 V enable, independent 3.3 V PG pull-up supply, PG readback, and ground. The EN pulldown holds the converter off when the control input is open. Keep the control and pull-up sources referenced to circuit ground and review their sequencing before applying power.
 
 The capture connects the bootstrap capacitor directly from BOOT to SW. The feedback network has a 73.2 kΩ / 10 kΩ divider and a series 20 kΩ / 100 pF branch across the upper resistor. The optional loop-injection resistor, bootstrap link, and extra output capacitor footprints are deferred to layout. AGND and PGND share the schematic ground net. Place their single-point connection per TI’s layout guidance.
 

@@ -133,10 +133,10 @@ Install Bun and Node.js, then run:
 
 ```sh
 npm ci
-npm run build
+npm run build:buck
 ```
 
-The project is initialized with `tsci init`. The build compiles `index.circuit.tsx` and generates circuit JSON, a PCB image, and a schematic image in `dist/index/`. The component files under `imports/` were generated with `tsci import --use-exact-footprint`. See [the buck design notes](research/buck-design.md) for the bench interface and verification gates.
+The project is initialized with `tsci init`. The buck build compiles `buck-bench.circuit.tsx` and generates circuit JSON, a PCB image, and a schematic image in `dist/buck-bench/`. The component files under `imports/` were generated with `tsci import --use-exact-footprint`. See [the buck design notes](research/buck-design.md) for the bench interface and verification gates.
 
 Run `npm run fabrication:export` to rebuild the board, check routed copper, and write `dist/buck-bench-fab.zip`. The ZIP includes the four copper layers, board outline, plated drills, mask, silkscreen, paste, and draft BOM and placement CSVs. The bare-board prototype assumes a standard 1.6 mm four-layer FR-4 stack with 1 oz outer copper. Review the assembly CSVs and part availability before ordering assembly.
 
@@ -148,7 +148,7 @@ Run `bash layout/export-fabrication.sh` with KiCad 9 and ZIP installed to write 
 
 The Ethernet pair length differences are 0.001, 0.011, 0.062, and 0.100 mm in order, including nominal plated connector travel. Those values meet Raspberry Pi’s recommended 0.15 mm target. The first physical boards will be used to validate the power and high-speed interfaces. [CM4 layout guidance](https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf)
 
-Run `npm run build:carrier` to generate the twelve-sheet schematic PDF and circuit JSON in `dist/carrier/`. The carrier source captures both 100-contact CM4 receptacles, their mounting pattern, a dedicated 5 V bench input, the CM4-derived 3.3 V GPIO reference, and a normally open recovery strap. The USB-C recovery sheet adds 5.1 kΩ device pull-downs, a USBLC6-2SC6 ESD clamp, and a TS3USB221E data switch. Q1 senses host VBUS and that VBUS powers the ESD clamp. The switch takes its operating power from the CM4 3.3 V rail. The interlock enables recovery only with a connected recovery cable and asserted RUN_PG. Host mode requires RUN_PG and the recovery cable to be absent. The module USB ID sinks only when host mode is permitted. J9 is fitted with the host-mode shunt open for recovery-first bring-up. Change mode with power removed. Apply the shorting shunt on J4 only with power removed, when setting up CM4 USB recovery. The separate KiCad layout supplies the CAM data.
+The default tscircuit entry point is `index.circuit.tsx`. Run `npm run build` to generate the carrier’s twelve-sheet schematic PDF and circuit JSON in `dist/index/`. The carrier source captures both 100-contact CM4 receptacles, their mounting pattern, a dedicated 5 V bench input, the CM4-derived 3.3 V GPIO reference, and a normally open recovery strap. The USB-C recovery sheet adds 5.1 kΩ device pull-downs, a USBLC6-2SC6 ESD clamp, and a TS3USB221E data switch. Q1 senses host VBUS and that VBUS powers the ESD clamp. The switch takes its operating power from the CM4 3.3 V rail. The interlock enables recovery only with a connected recovery cable and asserted RUN_PG. Host mode requires RUN_PG and the recovery cable to be absent. The module USB ID sinks only when host mode is permitted. J9 is fitted with the host-mode shunt open for recovery-first bring-up. Change mode with power removed. Apply the shorting shunt on J4 only with power removed, when setting up CM4 USB recovery. The separate KiCad layout supplies the CAM data.
 
 The serial console has a dedicated USB-C port at J6. Its USB VBUS powers an AP2112K regulator and a 3.3 V CH340C bridge. A TXU0202 carries one UART direction per channel and isolates the outputs when either supply is absent. R10 links CM4 GPIO14 (TX) to bridge RX for receive-only logging. R9 links bridge TX to CM4 GPIO15 (RX). Both links are unpopulated by default. Populate only after verifying the CM4 UART pinmux and power-off behavior.
 
