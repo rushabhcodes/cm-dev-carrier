@@ -19,10 +19,10 @@ export function PowerDiagnostics() {
       <schematicsection name="status-leds" displayName="Power and activity indicators" />
       <net name="SYS_5V" nominalTraceWidth={1.2} />
       <WSLP2512R0100FEA
-        name="R56" schSectionName="cm4-current" tolerance="1%" layer="bottom" pcbX={-26} pcbY={-16} pcbRotation={180} schX={-7} schY={4}
+        name="R56" schSectionName="cm4-current" tolerance="1%" pcbX={-32.5} pcbY={2.1} pcbRotation={180} schX={-7} schY={4}
       />
-      <testpoint name="TP5" schSectionName="cm4-current" doNotPlace layer="bottom" footprintVariant="pad" pcbX={-29.3} pcbY={-20.4} schX={-10} schY={2} />
-      <testpoint name="TP6" schSectionName="cm4-current" doNotPlace layer="bottom" footprintVariant="pad" pcbX={-25.67} pcbY={-18.9} schX={-4} schY={4} />
+      <testpoint name="TP5" schSectionName="cm4-current" doNotPlace footprintVariant="pad" pcbX={-32.5} pcbY={-0.85} schX={-10} schY={2} />
+      <testpoint name="TP6" schSectionName="cm4-current" doNotPlace footprintVariant="pad" pcbX={-26.1} pcbY={1.8} schX={-4} schY={4} />
       <LTST_C190KGKT name="D4" schSectionName="status-leds" pcbX={39} pcbY={32} schX={8} schY={4} />
       <LTST_C190KGKT name="D5" schSectionName="status-leds" pcbX={39} pcbY={36} schX={5} schY={-4} schRotation={270} />
       <resistor name="R59" schSectionName="status-leds" resistance="2.2k" footprint="0603" pcbX={35.4} pcbY={30.3} schX={5} schY={4} />

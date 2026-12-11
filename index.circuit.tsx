@@ -156,7 +156,7 @@ export default function Carrier() {
           footprint="pinrow2_p2.54mm"
           pinLabels={{ pin1: "nRPIBOOT", pin2: "GND" }}
           pcbX={-10}
-          pcbY={-30}
+          pcbY={31}
           schX={-9}
           schY={-3}
           schPinArrangement={{ topSide: ["pin1"], bottomSide: ["pin2"] }}

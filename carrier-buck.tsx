@@ -37,9 +37,9 @@ export function CarrierBuck() {
       <net name="BENCH_5V" nominalTraceWidth={1.2} />
       <TPS56637RPAR
         name="U24"
-        layer="bottom"
-        pcbX={4}
-        pcbY={-23}
+        pcbRotation={180}
+        pcbX={9.5}
+        pcbY={-30}
         schWidth={1.623}
         noConnect={["NC"]}
         schPortArrangement={{
@@ -48,30 +48,31 @@ export function CarrierBuck() {
           bottomSide: { pins: ["AGND", "PGND"], direction: "left-to-right" },
         }}
       />
-      <GRM32ER71H106KA12L name="C42" layer="bottom" maxVoltageRating="50V" pcbX={3.4} pcbY={-18.9} pcbRotation={180} schRotation={270} schX={-8} schY={5} />
-      <GRM32ER71H106KA12L name="C43" layer="bottom" maxVoltageRating="50V" pcbX={3.4} pcbY={-15.4} pcbRotation={180} schRotation={270} schX={-5} schY={5} />
-      <CC0603KRX7R9BB104 name="C44" layer="bottom" maxVoltageRating="50V" pcbX={0.35} pcbY={-22.28} schRotation={270} schX={-2} schY={5} />
-      <CL05B104KB54PNC name="C45" layer="bottom" maxVoltageRating="50V" pcbX={3.35} pcbY={-25.5} pcbRotation={180} schX={4} schY={5} />
-      <IHLP3232DZER3R3M11 name="L1" layer="bottom" pcbX={0} pcbY={-31.3} schX={7} schY={5} />
-      <capacitor name="C46" layer="bottom" footprint="1210" pcbX={-2.55} pcbY={-24.75} pcbRotation={180} schRotation={270} capacitance="22uF" manufacturerPartNumber="GRM32ER71E226KE15L" schX={10} schY={5} />
-      <capacitor name="C47" layer="bottom" footprint="1210" pcbX={-7.6} pcbY={-20.3} pcbRotation={180} schRotation={270} capacitance="22uF" manufacturerPartNumber="GRM32ER71E226KE15L" schX={13} schY={5} />
-      <GRM1885C1H101JA01D name="C48" layer="bottom" maxVoltageRating="50V" pcbX={10.9} pcbY={-23.05} schRotation={90} schX={9} schY={-5} />
+      {/* C42 is bulk input storage on the protected feed. C44 has the short VIN bypass constraint. */}
+      <GRM32ER71H106KA12L name="C42" maxDecouplingTraceLength={25} maxVoltageRating="50V" pcbX={19} pcbY={-30.6} pcbRotation={180} schRotation={270} schX={-8} schY={5} />
+      <GRM32ER71H106KA12L name="C43" maxVoltageRating="50V" pcbX={24} pcbY={-32.8} pcbRotation={90} schRotation={270} schX={-5} schY={5} />
+      <CC0603KRX7R9BB104 name="C44" maxVoltageRating="50V" pcbX={5.85} pcbY={-30.1} schRotation={270} pcbRotation={180} schX={-2} schY={5} />
+      <CL05B104KB54PNC name="C45" maxVoltageRating="50V" pcbX={6.4} pcbY={-28.08} pcbRotation={180} schX={4} schY={5} />
+      <IHLP3232DZER3R3M11 name="L1" pcbX={-1.5} pcbY={-32.1} pcbRotation={180} schX={7} schY={5} />
+      <capacitor name="C46" footprint="1210" pcbX={-10} pcbY={-30.7} pcbRotation={180} schRotation={270} capacitance="22uF" manufacturerPartNumber="GRM32ER71E226KE15L" schX={10} schY={5} />
+      <capacitor name="C47" footprint="1210" pcbX={17.25} pcbY={-34.5} pcbRotation={180} schRotation={270} capacitance="22uF" manufacturerPartNumber="GRM32ER71E226KE15L" schX={13} schY={5} />
+      <GRM1885C1H101JA01D name="C48" maxVoltageRating="50V" pcbX={11.7} pcbY={-35.55} schRotation={90} schX={9} schY={-5} />
 
       {/* The eFuse holds EN low through inrush. After PG releases, the divider biases EN from protected VBUS. */}
-      <resistor name="R45" layer="bottom" footprint="0603" resistance="27k" tolerance="1%" pcbX={7.85} pcbY={-19.8} schX={-5} schY={-5} />
-      <resistor name="R46" schRotation={270} layer="bottom" footprint="0603" resistance="100k" tolerance="1%" pcbX={7.65} pcbY={-17.5} schX={-8} schY={-5} />
-      <resistor name="R48" schRotation={270} layer="bottom" footprint="0603" resistance="73.2k" tolerance="1%" pcbX={7.72} pcbY={-23} schX={4} schY={-3} />
-      <resistor name="R49" layer="bottom" footprint="0603" resistance="10k" tolerance="1%" pcbX={7.7} pcbY={-24.65} pcbRotation={180} schX={4} schY={-5} />
-      <resistor name="R50" schRotation={270} layer="bottom" footprint="0603" resistance="20k" tolerance="1%" pcbX={9.1} pcbY={-21.5} pcbRotation={180} schX={9} schY={-3} />
-      <resistor name="R52" schRotation={270} layer="bottom" footprint="0603" resistance="100k" pcbX={11.6} pcbY={-19} schX={13} schY={-4} />
+      <resistor name="R45" footprint="0603" resistance="27k" tolerance="1%" pcbX={8.3} pcbY={-34.45} schX={-5} schY={-5} />
+      <resistor name="R46" schRotation={270} footprint="0603" resistance="100k" tolerance="1%" pcbX={5.65} pcbY={-32.5} schX={-8} schY={-5} />
+      <resistor name="R48" schRotation={270} footprint="0603" resistance="73.2k" tolerance="1%" pcbX={13.4} pcbY={-29.1} schX={4} schY={-3} />
+      <resistor name="R49" footprint="0603" resistance="10k" tolerance="1%" pcbX={13.4} pcbY={-31.05} pcbRotation={180} schX={4} schY={-5} />
+      <resistor name="R50" schRotation={270} footprint="0603" resistance="20k" tolerance="1%" pcbX={13.4} pcbY={-33.05} pcbRotation={180} schX={9} schY={-3} />
+      <resistor name="R52" schRotation={270} footprint="0603" resistance="100k" pcbX={27.5} pcbY={-30} schX={13} schY={-4} />
 
       {/* Assembly options share the load side. Fit exactly one of the two links. */}
-      <WSL25121L000FEA18 name="R54" layer="bottom" pcbX={-28} pcbY={-10} schX={12} schY={0} />
-      <WSL25121L000FEA18 name="R55" doNotPlace layer="bottom" pcbX={-28} pcbY={-3.7} schX={12} schY={-1.8} />
+      <WSL25121L000FEA18 name="R54" pcbX={32} pcbY={-34} schX={12} schY={0} />
+      <WSL25121L000FEA18 name="R55" doNotPlace pcbX={37} pcbY={-39} schX={12} schY={-1.8} />
 
-      <testpoint name="TP3" doNotPlace layer="bottom" footprintVariant="pad" pcbX={-7.5} pcbY={-24.1} schX={17} schY={5} />
+      <testpoint name="TP3" doNotPlace footprintVariant="pad" pcbX={-8} pcbY={-35.3} schX={17} schY={5} />
       <testpoint name="TP7" doNotPlace footprintVariant="pad" pcbX={-20.15} pcbY={-12.15} schX={17} schY={2} />
-      <testpoint name="TP4" doNotPlace layer="bottom" footprintVariant="pad" pcbX={14.6} pcbY={-19} schX={17} schY={-4.5} />
+      <testpoint name="TP4" doNotPlace footprintVariant="pad" pcbX={27} pcbY={-34} schX={17} schY={-4.5} />
 
       <trace
         name="BUCK_VIN_BYPASS"
@@ -116,6 +117,7 @@ export function CarrierBuck() {
         from=".TP2 > .pin1"
         to=".C42 > .pin1"
         thickness={0.9}
+        maxLength={42}
       />
       <trace name="BUCK_INPUT_CAPS" from=".C42 > .pin1" to=".C43 > .pin1" thickness={0.9} />
       <trace name="BUCK_INPUT_FEED" from=".C42 > .pin1" to=".U24 > .VIN" thickness={0.6} />

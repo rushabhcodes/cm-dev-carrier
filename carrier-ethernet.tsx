@@ -23,7 +23,7 @@ const ethernetNets = {
   ],
 } as const
 
-function EthernetClamp({ name, pcbY, schY }: { name: string; pcbY: number; schY: number }) {
+function EthernetClamp({ name, pcbX, pcbY, schY }: { name: string; pcbX: number; pcbY: number; schY: number }) {
   return (
     <chip
       name={name}
@@ -31,8 +31,8 @@ function EthernetClamp({ name, pcbY, schY }: { name: string; pcbY: number; schY:
       pinLabels={{ pin1: "D1_P", pin2: "D1_N", pin3: "GND_A", pin4: "D2_P", pin5: "D2_N", pin6: "NC6", pin7: "NC7", pin8: "GND_B", pin9: "NC9", pin10: "NC10" }}
       pinAttributes={{ pin3: { requiresGround: true }, pin8: { requiresGround: true } }}
       noConnect={["pin6", "pin7", "pin9", "pin10"]}
-      layer="bottom"
-      pcbX={20}
+
+      pcbX={pcbX}
       pcbY={pcbY}
       schX={-3}
       schY={schY}
@@ -62,11 +62,11 @@ export function Ethernet() {
   return (
     <schematicsheet name="CM4_Ethernet" displayName="CM4 Gigabit Ethernet" sheetIndex={4}>
       <HR911130A name="J8" pcbX={29.25} pcbY={-17.5} pcbRotation={270} schX={7} schY={0} />
-      <EthernetClamp name="U9" pcbY={-20} schY={3} />
-      <EthernetClamp name="U10" pcbY={-13.5} schY={-3} />
-      <CL05B104KB54PNC name="C12" layer="bottom" pcbX={20} pcbY={-24.9} schX={1.8} schY={4} schRotation={270} />
-      <resistor name="R12" resistance="470" footprint="0603" layer="bottom" pcbX={37} pcbY={-27.1} schX={11.5} schY={-0.4} />
-      <resistor name="R13" resistance="470" footprint="0603" layer="bottom" pcbX={37} pcbY={-8.8} schX={13.5} schY={0.4} />
+      <EthernetClamp name="U9" pcbX={23.85} pcbY={-28.6} schY={3} />
+      <EthernetClamp name="U10" pcbX={22.6} pcbY={-6.3} schY={-3} />
+      <CL05B104KB54PNC name="C12" pcbX={27} pcbY={-28.6} schX={1.8} schY={4} schRotation={270} />
+      <resistor name="R12" resistance="470" footprint="0603" pcbX={37} pcbY={-28.7} schX={11.5} schY={-0.4} />
+      <resistor name="R13" resistance="470" footprint="0603" pcbX={37} pcbY={-6.2} schX={13.5} schY={0.4} />
 
       {Object.entries(ethernetNets).map(([net, pins]) => (
         <Fragment key={net}>

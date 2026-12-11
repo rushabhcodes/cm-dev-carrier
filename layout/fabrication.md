@@ -23,3 +23,15 @@ The nominal 2D model estimates 92 Ω for the USB straight-run geometry and 99 Ω
 The impedance estimates cover uniform cross sections. Use the fabricator’s impedance coupons and validate USB, Ethernet, and the power path on the first boards before production. The local connector breakouts and layer transitions are part of that validation. [JLCPCB stackups and material parameters](https://jlcpcb.com/impedance) · [CM4 layout guidance](https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf)
 
 Request both differential impedance targets on the applicable outer-layer routes and enable production-file review. Confirm the fabricator can implement both targets with the specified stackup and the 0.09 mm breakout traces before authorizing production. The prior PCB and PCBA quotes did not verify impedance testing.
+
+## Cost checks for the hosted single-port board
+
+| Item | Quote target |
+| --- | --- |
+| Through vias | Keep the board default at 0.30 mm drill and 0.55 mm pad. JLCPCB lists a surcharge for 0.10 mm or 0.15 mm holes, and for 0.20 mm or 0.25 mm holes with pads smaller than 0.45 mm. Confirm the finished Gerbers match the default. |
+| Stackup and impedance | Quote standard 1.6 mm four-layer FR-4, green mask and a published impedance stackup. Verify 90 Ω USB and 100 Ω Ethernet on the chosen stackup. Preserve the CM4 connector land pattern and quote ENIG alongside any factory-approved lower-cost finish. |
+| Copper geometry | Avoid blind or buried vias and filled via-in-pad where through vias outside solderable pads can escape. Check fine breakouts against the selected stackup and keep power traces sized for current and thermal limits. |
+| Assembly sides | The single-port top-side layout fits the existing 85 × 86 mm outline. All 112 populated components mount from the top, including the through-hole connectors. Check the J7 card path, installed CM4 clearance, Ethernet return path and buck loop on the routed build before release. |
+| Matched quotes | Compare the same 100 boards, stackup, finish, shipping and BOM on both variants. JLCPCB's listed Standard setup and stencil totals are $67.54 for two sides and $33.77 for one side. Check Economic PCBA eligibility separately, including through-hole assembly and part availability. |
+
+[JLCPCB PCB capabilities and via fees](https://jlcpcb.com/capabilities/pcb-capabilities) · [Controlled impedance stackups](https://jlcpcb.com/impedance) · [JLCPCB assembly pricing](https://jlcpcb.com/help/article/pcb-assembly-price)
