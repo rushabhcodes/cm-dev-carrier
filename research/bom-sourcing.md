@@ -60,3 +60,19 @@ These resistor substitutions save about $0.26 per 100 boards at the displayed pa
 J14 is the largest remaining mechanical sourcing opportunity. The current assembly draft already prices the XKB C725892 at $0.8958 per unit, so its savings relative to the Samtec header are already reflected in that draft. Get a drawing for the exact C60D30 tail option before using it. The $0.4169 C601988 has an 8.2 mm ejector-header body, wider than the existing 5.6 mm courtyard. [C601988 drawing](https://datasheet.lcsc.com/datasheet/pdf/c11fa74911a141d0aca3b3ab7fc8307f.pdf)
 
 The ElecSuper C5180249 USB clamp matches the ST flow-through pinout and was listed at $0.0279. Its 5.0 V reverse standoff rating is below the 5.25 V rating of the ST part at the USB VBUS clamp. Retain the ST part. [ElecSuper datasheet](https://datasheet.lcsc.com/datasheet/pdf/664ed2c0aa0ab123ea4517f42a00f512.pdf?productCode=C5180249)
+
+## Single-port carrier cost comparison at 100 units
+
+The one-port design removes 33 fitted components from the two-port schematic, omits the J14 header from assembly and fits the R10 receive-only console link. The four-layer outline and USB-C PD input remain part of this configuration.
+
+| Removed item | Price allowance per board | Basis |
+| --- | ---: | --- |
+| U11, USB2512BI-AEZG tray hub | $2.37 | Prior proposal catalog allowance |
+| J14, fitted 40-pin header | $0.8958 | XKB C725892 line in the prior JLCPCB draft |
+| J11, second USB-A connector | $0.8046 | C2798029, TSCI catalog |
+| U14, second current-limit switch | $0.5426 | C55266, TSCI catalog |
+| U20, second USB ESD clamp | $0.1781 | C7519, TSCI catalog reference. The prior draft used alternate ST stock. |
+
+The five line items total $4.79 per board. Deducting them from the prior $31.00 packaged estimate gives an indicative **$26.21 per board**. This comparison holds the other line items constant. It excludes any new R10 cost, any further savings from the removed parts or placements, and any changes to feeder, stock, or order pricing. It mixes catalog and draft-quote prices. Obtain a revised quote against the latest hosted Gerbers and assembly data before treating the estimate as a production cost. At $39 retail, the planning estimate implies about 33% gross margin and a first-100 loss of about $2,021 at the prior selling and launch cost assumptions.
+
+Compare a regulated 5 V version separately. The existing J3 and R55 path is for bench bring-up and bypasses the USB-C PD protection. A 5 V production design could omit the PD and buck sections after specifying an input connector, supply, cable, and 5 V protection. The single-port power budget allocates 4.5 A including margin. Include any bundled supply and protection in that comparison.
