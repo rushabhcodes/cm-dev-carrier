@@ -44,3 +44,19 @@ At the $15 assembled-board target, the priced subset alone leaves **$2.00** per 
 ## Footprint and part verification
 
 Use the manufacturer package drawing first, then JLC EasyEDA footprint, and independent pad numbering and orientation checks in tsCircuit. For each exact candidate, verify symbol/pin mapping including power and NC, pad shape and pitch, courtyard, assembly constraints, thermal layout, rotation and STEP clearance. Catalog presence alone does not mean the symbol/footprint was downloaded or checked. Reserve no stock until design review and a purchase request PR are approved.
+
+## Rev A cost review at 100 boards
+
+The carrier BOM specifies the following parts using `tsci search --jlcpcb` catalog results from 11 Dec 2026. The existing 0603 footprints and electrical values apply.
+
+| Ref | Part selected | Catalog price each | Comparison |
+| --- | --- | --- | --- |
+| R40 | C881159, CR0603F130KP05Z | $0.0020 | C163432 at $0.0038. Both are 130 kΩ, ±1%, 100 mW, 75 V and ±100 ppm/°C. TSCI showed 4,940 units for C881159. |
+| R44 | C103265, RTT031271FTP | $0.0011 | C22836 at $0.0019. Both are 1.27 kΩ, ±1%, 100 mW, 75 V and ±100 ppm/°C. TSCI showed 432 units for C103265. |
+| C40 | C107088, CC0603KRX7R9BB332 | $0.0055 | The existing assembly draft already used this 3.3 nF, 50 V, X7R, ±10% capacitor. |
+
+These resistor substitutions save about $0.26 per 100 boards at the displayed part prices. Confirm the parts, stock, tiers and feeder fees on the next assembly quote. A $31.00 packaged-cost estimate still rounds to about $31.00.
+
+J14 is the largest remaining mechanical sourcing opportunity. The current assembly draft already prices the XKB C725892 at $0.8958 per unit, so its savings relative to the Samtec header are already reflected in that draft. Get a drawing for the exact C60D30 tail option before using it. The $0.4169 C601988 has an 8.2 mm ejector-header body, wider than the existing 5.6 mm courtyard. [C601988 drawing](https://datasheet.lcsc.com/datasheet/pdf/c11fa74911a141d0aca3b3ab7fc8307f.pdf)
+
+The ElecSuper C5180249 USB clamp matches the ST flow-through pinout and was listed at $0.0279. Its 5.0 V reverse standoff rating is below the 5.25 V rating of the ST part at the USB VBUS clamp. Retain the ST part. [ElecSuper datasheet](https://datasheet.lcsc.com/datasheet/pdf/664ed2c0aa0ab123ea4517f42a00f512.pdf?productCode=C5180249)
