@@ -124,10 +124,10 @@ function ModuleConnections({ name, firstPin }: { name: string; firstPin: 1 | 101
 
 export default function Carrier() {
   return (
-    <board width={85} height={86} layers={4} pcbStyle={{ viaPadDiameter: 0.55, viaHoleDiameter: 0.3 }}>
+    <board routeRemaining width={85} height={86} layers={4} pcbStyle={{ viaPadDiameter: 0.55, viaHoleDiameter: 0.3 }}>
       <CarrierSystem />
       <net name="CM4_5V" nominalTraceWidth={0.25} />
-      <net name="GND" routingPhaseIndex={1} />
+      <net name="GND" />
       <net name="SD_CLK" routingPhaseIndex={0} />
       <net name="SD_CMD" routingPhaseIndex={0} />
       <net name="SD_DAT0" routingPhaseIndex={0} />
