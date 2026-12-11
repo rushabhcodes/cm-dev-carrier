@@ -16,7 +16,7 @@ const pinAttributes = {
 
 export const A_676430910 = (props: ChipProps<typeof pinLabels>) => {
   return (
-    <chip
+    <connector
       pinLabels={pinLabels}
       pinAttributes={pinAttributes}
       supplierPartNumbers={{

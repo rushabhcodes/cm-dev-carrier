@@ -16,8 +16,8 @@
     "snapshot:update": "npm run snapshot -- --update",
     "start": "npm run dev",
     "typecheck": "tsc --noEmit",
-    "fabrication:export": "npm run build:buck && tsci check shorts dist/buck-bench/circuit.json && tsci check pcb-style dist/buck-bench/circuit.json && tsci export dist/buck-bench/circuit.json --format gerbers --output ../buck-bench-fab.zip",
-    "build:carrier": "tsci build index.circuit.tsx --disable-pcb --schematic-only && tsci export dist/index/circuit.json --format schematic-pdf --output schematic.pdf",
+    "fabrication:export:buck": "npm run build:buck && tsci check shorts dist/buck-bench/circuit.json && tsci check pcb-style dist/buck-bench/circuit.json && tsci export dist/buck-bench/circuit.json --format gerbers --output ../buck-bench-fab.zip",
+    "build:carrier": "tsci build index.circuit.tsx --disable-pcb --schematic-only --system-svgs && tsci export dist/index/circuit.json --format schematic-pdf --output schematic.pdf",
     "build:buck": "tsci build buck-bench.circuit.tsx --pcb-png --schematic-png"
   },
   "devDependencies": {

@@ -1,3 +1,4 @@
+import { CarrierSystem } from "./carrier-system"
 import { GpioHeader, gpioModuleNets } from "./carrier-gpio"
 import { PowerDiagnostics } from "./carrier-diagnostics"
 import { CarrierBuck } from "./carrier-buck"
@@ -124,6 +125,7 @@ function ModuleConnections({ name, firstPin }: { name: string; firstPin: 1 | 101
 export default function Carrier() {
   return (
     <board width={85} height={86} layers={4} pcbStyle={{ viaPadDiameter: 0.55, viaHoleDiameter: 0.3 }}>
+      <CarrierSystem />
       <net name="CM4_5V" nominalTraceWidth={0.25} />
       <net name="GND" routingPhaseIndex={1} />
       <net name="SD_CLK" routingPhaseIndex={0} />
@@ -181,7 +183,6 @@ export default function Carrier() {
               from={`.J1 > .pin${pin}`}
               to=".TP1 > .pin1"
               thickness={0.2}
-              pcbPath={[{ x: -4.3, y: contactY(pin) }]}
             />
           </Fragment>
         ))}
@@ -195,14 +196,12 @@ export default function Carrier() {
           from=".J2 > .pin50"
           to=".J2 > .pin56"
           thickness={0.15}
-          pcbPath={[{ x: 2.5, y: 0.2 }, { x: 2.5, y: -1 }]}
         />
         <trace
           name="CM4_J2_GROUND_ESCAPE_74"
           from=".J2 > .pin74"
           to=".J2 > .pin80"
           thickness={0.15}
-          pcbPath={[{ x: 2.5, y: -4.6 }, { x: 2.5, y: -5.8 }]}
         />
       </schematicsheet>
 
@@ -218,45 +217,18 @@ export default function Carrier() {
       <GpioHeader />
       <PowerDiagnostics />
 
-      {/* Symmetric fanout leaves room for standard through-vias on both ends of the pair. */}
       <trace
         name="CM4_USB_DM_ROUTE"
         from=".J2 > .pin3"
         to=".U1 > .pin7"
         thickness={0.18}
-        pcbPath={[
-          { x: -2.05, y: 9.4 },
-          { x: -2.24, y: 9.59 },
-          { x: -2.56, y: 9.59, via: true, fromLayer: "top", toLayer: "bottom" },
-          { x: -2.16, y: 9.59 },
-          { x: -1.97, y: 9.4 },
-          { x: 5.3, y: 9.4 },
-          { x: 5.492, y: 9.592 },
-          { x: 6.34, y: 9.592, via: true, fromLayer: "bottom", toLayer: "top" },
-          { x: 6.79, y: 9.592 },
-          { x: 6.93, y: 9.452 },
-        ]}
       />
       <trace
         name="CM4_USB_DP_ROUTE"
         from=".J2 > .pin5"
         to=".U1 > .pin8"
         thickness={0.18}
-        pcbPath={[
-          { x: -2.05, y: 9 },
-          { x: -2.24, y: 8.81 },
-          { x: -2.56, y: 8.81, via: true, fromLayer: "top", toLayer: "bottom" },
-          { x: -2.16, y: 8.81 },
-          { x: -1.97, y: 9 },
-          { x: 5.3, y: 9 },
-          { x: 5.488, y: 8.812 },
-          { x: 6.34, y: 8.812, via: true, fromLayer: "bottom", toLayer: "top" },
-          { x: 6.79, y: 8.812 },
-          { x: 6.93, y: 8.952 },
-        ]}
       />
-      <via name="CM4_USB_MODULE_RETURN" pcbX={13.5} pcbY={6.7} fromLayer="top" toLayer="bottom" connectsTo="net.GND" />
-      <via name="CM4_USB_SWITCH_RETURN" pcbX={22.5} pcbY={7.96} fromLayer="top" toLayer="bottom" connectsTo="net.GND" />
 
       <hole pcbX={-16.5} pcbY={24} diameter={2.7} />
       <hole pcbX={16.5} pcbY={24} diameter={2.7} />

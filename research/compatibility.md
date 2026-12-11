@@ -1,5 +1,7 @@
 # Connector compatibility audit — preliminary
 
+**Scope:** This is historical cross-module research. Rev A targets Raspberry Pi CM4 and CM4 Lite only.
+
 This is a research artifact, not an approved wiring table. [The CSV](pin-matrix.csv) covers all 200 contacts. Every row is UNREVIEWED; CANDIDATE means a proposed connection, not authorization to wire. NC_DEFAULT means leave unconnected for V1. HOLD means resolve before routing. Direction, exact voltage and pull-state must be reviewed against each module schematic before release. The current official CM4 PDF could not be retrieved in full. The mirrored Raspberry Pi CM4 datasheet dated 2020-10-17, Table 3 (printed pages 14–20), is now accessible: all 200 CM4 signal names have been cross-checked against that edition. Four HDMI clock labels have been corrected, and three labels aligned with the datasheet capitalization. This checks pin names only; current-revision electrical and physical verification remains mandatory.
 
 ## Sources and revision

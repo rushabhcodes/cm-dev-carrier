@@ -6,7 +6,7 @@ import { CL05B104KB54PNC } from "./imports/CL05B104KB54PNC"
 import { RYHV10V150UF6_5 } from "./imports/RYHV10V150UF6_5"
 import { TPS2553DBVR } from "./imports/TPS2553DBVR"
 import { TPS3840PL30DBVR } from "./imports/TPS3840PL30DBVR"
-import { USB2512BI_AEZG_TR } from "./imports/USB2512BI_AEZG_TR"
+import { USB2512BI_AEZG } from "./imports/USB2512BI_AEZG"
 import { USBLC6_2SC6 } from "./imports/USBLC6_2SC6"
 
 function NetConnections({ nets }: { nets: Readonly<Record<string, readonly string[]>> }) {
@@ -30,8 +30,8 @@ const hubBypass = [
 
 export function UsbHostHub() {
   return (
-    <schematicsheet name="CM4_USB_Hub" displayName="CM4 USB 2.0 host hub" sheetIndex={6} sheetSize="ANSI_B" sheetWidth={470} sheetHeight={300}>
-      <USB2512BI_AEZG_TR
+    <schematicsheet name="CM4_USB_Hub" displayName="CM4 USB 2.0 host hub" sheetIndex={6} sheetSize="ANSI_B">
+      <USB2512BI_AEZG
         name="U11"
         noConnect={["pin6", "pin7", "pin8", "pin9", "pin11", "pin14", "pin18", "pin19", "pin20", "pin21", "pin34"]}
         layer="bottom"
@@ -42,7 +42,7 @@ export function UsbHostHub() {
       />
       <AP2112K_3_3TRG1 name="U12" layer="bottom" pcbX={10} pcbY={18} schX={-13} schY={5} noConnect={["pin4"]} />
       <TPS3840PL30DBVR
-        name="U15" layer="bottom" pcbX={22} pcbY={12} schX={-13} schY={-1} noConnect={["pin5"]}
+        name="U15" schWidth={1.77} layer="bottom" pcbX={22} pcbY={12} schX={-13} schY={-1} noConnect={["pin5"]}
         pinLabels={{ pin1: "N_RESET", pin2: "VDD", pin3: "GND", pin4: "N_MR", pin5: "CT" }}
       />
       <chip
@@ -53,13 +53,13 @@ export function UsbHostHub() {
       />
       <A_3TJ424000NYFBC name="Y1" loadCapacitance="12pF" layer="bottom" pcbX={-6.4} pcbY={20} schX={8} schY={5} />
       {/* Initial clock loading assumes about 4 pF stray capacitance per node. */}
-      <capacitor name="C16" capacitance="20pF" footprint="0402" layer="bottom" pcbX={-5} pcbY={22.7} schX={6} schY={3} />
-      <capacitor name="C17" capacitance="20pF" footprint="0402" layer="bottom" pcbX={-7.3} pcbY={22.7} schX={10} schY={3} />
-      <capacitor name="C18" capacitance="4.7uF" footprint="0805" layer="bottom" pcbX={14} pcbY={17.2} schX={-17} schY={5} />
-      <capacitor name="C19" capacitance="4.7uF" footprint="0805" layer="bottom" pcbX={6} pcbY={19.5} schX={-9} schY={5} />
+      <capacitor schOrientation="vertical" name="C16" capacitance="20pF" footprint="0402" layer="bottom" pcbX={-5} pcbY={22.7} schX={6} schY={3} />
+      <capacitor schOrientation="vertical" name="C17" capacitance="20pF" footprint="0402" layer="bottom" pcbX={-7.3} pcbY={22.7} schX={10} schY={3} />
+      <capacitor schOrientation="vertical" name="C18" capacitance="4.7uF" footprint="0805" layer="bottom" pcbX={14} pcbY={17.2} schX={-17} schY={5} />
+      <capacitor schOrientation="vertical" name="C19" capacitance="4.7uF" footprint="0805" layer="bottom" pcbX={6} pcbY={19.5} schX={-9} schY={5} />
       {hubBypass.map(({ name, pcbX, pcbY }, index) => (
         <Fragment key={name}>
-          <CL05B104KB54PNC name={name} layer="bottom" pcbX={pcbX} pcbY={pcbY} schX={7 + (index % 4) * 3} schY={-5 - Math.floor(index / 4) * 3.2} />
+          <CL05B104KB54PNC schOrientation="vertical" name={name} layer="bottom" pcbX={pcbX} pcbY={pcbY} schX={7 + (index % 4) * 3} schY={-5 - Math.floor(index / 4) * 3.2} />
         </Fragment>
       ))}
       <resistor name="R17" resistance="12k" footprint="0402" manufacturerPartNumber="RC0402FR-0712KL" layer="bottom" pcbX={-5.2} pcbY={17.4} schX={8} schY={0} />
@@ -125,17 +125,17 @@ function HostPort({ port, pcbX, schY }: { port: 1 | 2; pcbX: number; schY: numbe
       <A_676430910 name={connector} pcbX={pcbX} pcbY={31.2} pcbRotation={180} schX={10} schY={schY} />
       <TPS2553DBVR name={powerSwitch} layer="bottom" pcbX={pcbX + 1} pcbY={34} schX={-7} schY={schY} />
       <USBLC6_2SC6 name={clamp} layer="bottom" pcbX={pcbX} pcbY={25.9} schX={4} schY={schY} />
-      <CL05B104KB54PNC name={inputCap} layer="bottom" pcbX={pcbX} pcbY={36.9} schX={-12} schY={schY + 2} />
-      <CL05B104KB54PNC name={bypassCap} layer="bottom" pcbX={pcbX + 3.3} pcbY={26.6} schX={6} schY={schY + 2} />
+      <CL05B104KB54PNC schOrientation="vertical" name={inputCap} layer="bottom" pcbX={pcbX} pcbY={36.9} schX={-12} schY={schY + 2} />
+      <CL05B104KB54PNC schOrientation="vertical" name={bypassCap} layer="bottom" pcbX={pcbX + 3.3} pcbY={26.6} schX={-2.5} schY={schY + 2} />
       <RYHV10V150UF6_5
-        name={bulkCap} layer="bottom" pcbX={pcbX + 10} pcbY={38.5} schX={9} schY={schY + 2}
+        name={bulkCap} schRotation={270} layer="bottom" pcbX={pcbX + 10} pcbY={38.5} schX={0.5} schY={schY + 2}
       />
       <resistor
         name={limit} resistance="43.2k" footprint="0402" manufacturerPartNumber="RC0402FR-0743K2L"
-        layer="bottom" pcbX={pcbX + 3} pcbY={36.8} schX={-9} schY={schY - 2}
+        layer="bottom" pcbX={pcbX + 3} pcbY={36.8} schX={-4.8} schY={schY - 2.6}
       />
       <resistor name={enable} resistance="10k" footprint="0402" layer="bottom" pcbX={pcbX - 3.5} pcbY={37.1} schX={-12} schY={schY - 2} />
-      <resistor name={fault} resistance="10k" footprint="0402" layer="bottom" pcbX={pcbX - 3.5} pcbY={35.0} schX={-4} schY={schY - 2} />
+      <resistor name={fault} schRotation={270} resistance="10k" footprint="0402" layer="bottom" pcbX={pcbX - 3.5} pcbY={35.0} schX={-4} schY={schY - 2} />
       <NetConnections nets={{
         SYS_5V: [`.${powerSwitch} > .pin1`, `.${inputCap} > .pin1`],
         HOST_3V3: [`.${fault} > .pin1`],
@@ -157,7 +157,7 @@ function HostPort({ port, pcbX, schY }: { port: 1 | 2; pcbX: number; schY: numbe
 
 export function UsbHostPorts() {
   return (
-    <schematicsheet name="CM4_USB_Host_Ports" displayName="CM4 downstream USB ports" sheetIndex={7} sheetSize="ANSI_B" sheetWidth={355} sheetHeight={260}>
+    <schematicsheet name="CM4_USB_Host_Ports" displayName="CM4 downstream USB ports" sheetIndex={7}>
       <HostPort port={1} pcbX={-13} schY={4} />
       <HostPort port={2} pcbX={9} schY={-4} />
     </schematicsheet>

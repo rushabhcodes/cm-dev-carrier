@@ -1,3 +1,5 @@
 {
-  "$schema": "https://cdn.jsdelivr.net/npm/@tscircuit/cli/types/tscircuit.config.schema.json"
+  "$schema": "https://cdn.jsdelivr.net/npm/@tscircuit/cli/types/tscircuit.config.schema.json",
+  "buildCommand": "tsci build index.circuit.tsx --preview-images --system-svgs",
+  "ignoredFiles": ["layout/**", "dist/**", ".tscircuit/**", ".tscircuit-build-history/**"]
 }

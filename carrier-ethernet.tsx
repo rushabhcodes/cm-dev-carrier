@@ -65,8 +65,8 @@ export function Ethernet() {
       <EthernetClamp name="U9" pcbY={-20} schY={3} />
       <EthernetClamp name="U10" pcbY={-13.5} schY={-3} />
       <CL05B104KB54PNC name="C12" layer="bottom" pcbX={20} pcbY={-24.9} schX={1.8} schY={4} schRotation={270} />
-      <resistor name="R12" resistance="470" footprint="0603" layer="bottom" pcbX={37} pcbY={-27.1} schX={1.8} schY={-3.5} />
-      <resistor name="R13" resistance="470" footprint="0603" layer="bottom" pcbX={37} pcbY={-8.8} schX={1.8} schY={-5.5} />
+      <resistor name="R12" resistance="470" footprint="0603" layer="bottom" pcbX={37} pcbY={-27.1} schX={11.5} schY={-0.4} />
+      <resistor name="R13" resistance="470" footprint="0603" layer="bottom" pcbX={37} pcbY={-8.8} schX={13.5} schY={0.4} />
 
       {Object.entries(ethernetNets).map(([net, pins]) => (
         <Fragment key={net}>

@@ -56,17 +56,17 @@ const pinAttributes = {
   pin36: {requiresPower: true}
 } as const
 
-export const USB2512BI_AEZG_TR = (props: ChipProps<typeof pinLabels>) => {
+export const USB2512BI_AEZG = (props: ChipProps<typeof pinLabels>) => {
   return (
     <chip
       pinLabels={pinLabels}
       pinAttributes={pinAttributes}
       supplierPartNumbers={{
-  "jlcpcb": [
-    "C626659"
-  ]
-}}
-      manufacturerPartNumber="USB2512BI-AEZG-TR"
+        mouser: ["886-USB2512BI-AEZG", "886-USB2512BIAEZG-TR"],
+        digikey: ["USB2512BI-AEZG-CT-ND"],
+        jlcpcb: ["C626659"],
+      }}
+      manufacturerPartNumber="USB2512BI-AEZG"
       footprint={<footprint>
         <smtpad portHints={["pin1"]} pcbX="-2.877566mm" pcbY="1.999996mm" width="0.905002mm" height="0.2800096mm" shape="rect" />
 <smtpad portHints={["pin2"]} pcbX="-2.877566mm" pcbY="1.49987mm" width="0.905002mm" height="0.2800096mm" shape="rect" />

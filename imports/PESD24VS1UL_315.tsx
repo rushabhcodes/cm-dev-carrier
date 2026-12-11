@@ -1,13 +1,14 @@
 import type { ChipProps } from "@tscircuit/props"
 
 const pinLabels = {
-  pin1: ["C"],
-  pin2: ["A"]
+  pin1: ["cathode", "C"],
+  pin2: ["anode", "A"]
 } as const
 
 export const PESD24VS1UL_315 = (props: ChipProps<typeof pinLabels>) => {
   return (
-    <chip
+    <diode
+      variant="tvs"
       pinLabels={pinLabels}
       symbol={
         <symbol>

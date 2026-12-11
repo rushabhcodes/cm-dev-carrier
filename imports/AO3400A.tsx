@@ -1,9 +1,9 @@
 import type { ChipProps } from "@tscircuit/props"
 
 const pinLabels = {
-  pin1: ["G"],
-  pin2: ["S"],
-  pin3: ["D"]
+  pin1: ["gate", "G"],
+  pin2: ["source", "S"],
+  pin3: ["drain", "D"]
 } as const
 
 const pinAttributes = {
@@ -14,7 +14,8 @@ const pinAttributes = {
 
 export const AO3400A = (props: ChipProps<typeof pinLabels>) => {
   return (
-    <chip
+    <transistor
+      type="mosfet"
       pinLabels={pinLabels}
       pinAttributes={pinAttributes}
       symbol={

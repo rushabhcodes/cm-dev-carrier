@@ -78,7 +78,7 @@ export function UsbMode() {
       <resistor name="R15" resistance="100k" footprint="0603" pcbX={21.75} pcbY={23.4} schX={-4} schY={-3} schRotation={270} />
       <resistor name="R16" resistance="47k" footprint="0603" pcbX={21.25} pcbY={26} schX={6} schY={-4} />
       <CL05B104KB54PNC name="C13" pcbX={24.5} pcbY={23} schX={-6} schY={5} schRotation={270} />
-      <CL05B104KB54PNC name="C14" pcbX={30.7} pcbY={24.15} schX={1.5} schY={5} schRotation={270} />
+      <CL05B104KB54PNC name="C14" pcbX={30.7} pcbY={24.15} schX={3.5} schY={2.8} schRotation={270} />
       <CL05B104KB54PNC name="C15" pcbX={36.25} pcbY={23} schX={7} schY={5} schRotation={270} />
 
       {/* HOST_ACTIVE = host mode AND VBUS absent AND RUN_PG.

@@ -1,9 +1,9 @@
 import type { ChipProps } from "@tscircuit/props"
 
 const pinLabels = {
-  pin1: ["B"],
-  pin2: ["E"],
-  pin3: ["C"]
+  pin1: ["base", "B"],
+  pin2: ["emitter", "E"],
+  pin3: ["collector", "C"]
 } as const
 
 const pinAttributes = {
@@ -14,7 +14,8 @@ const pinAttributes = {
 
 export const MMBT3904_RANGE_100_300_ = (props: ChipProps<typeof pinLabels>) => {
   return (
-    <chip
+    <transistor
+      type="npn"
       pinLabels={pinLabels}
       pinAttributes={pinAttributes}
       symbol={

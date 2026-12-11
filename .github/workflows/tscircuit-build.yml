@@ -27,4 +27,6 @@ jobs:
           path: |
             dist/index/circuit.json
             dist/index/schematic.pdf
+            dist/index/system-carrier-interfaces.svg
+            dist/index/system-carrier-power.svg
           if-no-files-found: error

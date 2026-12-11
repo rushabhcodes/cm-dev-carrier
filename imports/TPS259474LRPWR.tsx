@@ -14,6 +14,7 @@ const pinLabels = {
 } as const
 
 const pinAttributes = {
+  pin5: {requiresPower: true},
   pin8: {requiresGround: true}
 } as const
 

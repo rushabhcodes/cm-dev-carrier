@@ -14,8 +14,8 @@ const resistors = [
   { name: "R35", value: "56k", footprint: "0603", x: -24.8, y: -25.3, schX: -5, schY: 2 },
   { name: "R36", value: "133k", footprint: "0603", x: -28, y: -25.8, schX: -2, schY: 5 },
   { name: "R37", value: "33k", footprint: "0603", x: -24.7, y: -25.8, schX: -2, schY: 2 },
-  { name: "R38", value: "100k", footprint: "0603", x: -21.7, y: -28.4, schX: 3, schY: 5 },
-  { name: "R39", value: "10k", footprint: "0603", x: -18.6, y: -28.4, schX: 3, schY: 2 },
+  { name: "R38", value: "100k", footprint: "0603", x: -21.7, y: -28.4, schX: 7.5, schY: 3.5 },
+  { name: "R39", value: "10k", footprint: "0603", x: -18.6, y: -28.4, schX: 7.5, schY: 1.8 },
   { name: "R40", value: "130k", footprint: "0603", x: -14.5, y: -33.3, schX: 6, schY: 5 },
   { name: "R41", value: "10k", footprint: "0603", x: -10.9, y: -33.3, schX: 6, schY: 2 },
   { name: "R42", value: "100k", footprint: "0603", x: -15.5, y: -36.2, schX: 12, schY: 6 },
@@ -71,7 +71,7 @@ const powerNets = {
 
 export function PdInput() {
   return (
-    <schematicsheet name="Carrier_PD_Input" displayName="USB-C PD input and eFuse" sheetIndex={8} sheetSize="ANSI_B" sheetWidth={480} sheetHeight={280}>
+    <schematicsheet name="Carrier_PD_Input" displayName="USB-C PD input and eFuse" sheetIndex={8} sheetSize="ANSI_B">
       <TYPE_C_31_M_12
         name="J12" pcbX={-36.85} pcbY={-34} pcbRotation={270} schX={-16} schY={-1}
         noConnect={["pin5", "pin7", "pin8", "pin9", "pin10", "pin11"]}
