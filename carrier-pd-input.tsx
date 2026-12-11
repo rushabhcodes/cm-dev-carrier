@@ -6,7 +6,19 @@ import { STUSB4500QTR } from "./imports/STUSB4500QTR"
 import { TPS259474LRPWR } from "./imports/TPS259474LRPWR"
 import { TYPE_C_31_M_12 } from "./imports/TYPE_C_31_M_12"
 
-const resistors = [
+type PassivePlacement = {
+  name: string
+  value: string
+  footprint: "0603" | "1206" | "1210"
+  x: number
+  y: number
+  schX: number
+  schY: number
+  manufacturerPartNumber?: string
+  jlcpcb?: string
+}
+
+const resistors: readonly PassivePlacement[] = [
   { name: "R31", value: "1k", footprint: "1206", x: -31.0, y: -33, schX: -14, schY: 5 },
   { name: "R32", value: "1k", footprint: "1206", x: -22.8, y: -36.7, schX: -8, schY: 5 },
   { name: "R33", value: "10k", footprint: "0603", x: -29.2, y: -28.8, schX: -12, schY: -6 },
@@ -21,9 +33,9 @@ const resistors = [
   { name: "R42", value: "100k", footprint: "0603", x: -15.5, y: -36.2, schX: 12, schY: 6 },
   { name: "R43", value: "10k", footprint: "0603", x: -12.3, y: -36.2, schX: 12, schY: 3 },
   { name: "R44", manufacturerPartNumber: "RTT031271FTP", jlcpcb: "C103265", value: "1.27k", footprint: "0603", x: -16.6, y: -30.85, schX: 13, schY: -5 },
-] as const
+]
 
-const capacitors = [
+const capacitors: readonly (PassivePlacement & { rating: string })[] = [
   { name: "C34", value: "4.7uF", rating: "50V", footprint: "1210", x: -35, y: -26, schX: -17, schY: 5 },
   { name: "C35", value: "1uF", rating: "50V", footprint: "0603", x: -32.2, y: -30.3, schX: -17, schY: 2 },
   { name: "C36", value: "1uF", rating: "16V", footprint: "0603", x: -29.6, y: -37.2, schX: -12, schY: 5 },
@@ -32,7 +44,7 @@ const capacitors = [
   { name: "C39", value: "1uF", rating: "50V", footprint: "0603", x: -18.4, y: -34.6, schX: 16, schY: 3 },
   { name: "C40", manufacturerPartNumber: "CC0603KRX7R9BB332", jlcpcb: "C107088", value: "3.3nF", rating: "50V", footprint: "0603", x: -20, y: -35.4, schX: 8.5, schY: -5 },
   { name: "C41", value: "1nF", rating: "50V", footprint: "0603", x: -23.8, y: -32.1, schX: 11, schY: -5 },
-] as const
+]
 
 const powerNets = {
   PD_CC1: [".J12 > .pin6", ".U22 > .pin1", ".U22 > .pin2", ".D1 > .pin1"],
