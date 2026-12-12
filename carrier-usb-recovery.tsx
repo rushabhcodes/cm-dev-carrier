@@ -57,39 +57,39 @@ export function UsbRecovery() {
       <MMBT3904_RANGE_100_300_ name="Q1" pcbX={26} pcbY={13.25} schX={3} schY={-4} />
 
       <trace
-        name="RECOVERY_SWITCH_DP"
+        name="RECOVERY_SWITCH_DP" routingPhaseIndex={11}
         from=".U1 > .pin1"
         to=".U2 > .pin6"
         thickness={0.18}
       />
       <trace
-        name="RECOVERY_SWITCH_DM"
+        name="RECOVERY_SWITCH_DM" routingPhaseIndex={11}
         from=".U1 > .pin2"
         to=".U2 > .pin4"
         thickness={0.18}
       />
       <trace
-        name="RECOVERY_SOCKET_DP"
+        name="RECOVERY_SOCKET_DP" routingPhaseIndex={11}
         from=".U2 > .pin1"
         to=".J5 > .pin8"
         thickness={0.18}
       />
-      <trace name="RECOVERY_SOCKET_DM" from=".U2 > .pin3" to=".J5 > .pin9" thickness={0.18} />
+      <trace name="RECOVERY_SOCKET_DM" routingPhaseIndex={11} from=".U2 > .pin3" to=".J5 > .pin9" thickness={0.18} />
       <trace
-        name="RECOVERY_ORIENTATION_DM"
+        name="RECOVERY_ORIENTATION_DM" routingPhaseIndex={11}
         from=".J5 > .pin7"
         to=".J5 > .pin9"
         thickness={0.18}
       />
       <trace
-        name="RECOVERY_ORIENTATION_DP"
+        name="RECOVERY_ORIENTATION_DP" routingPhaseIndex={11}
         from=".J5 > .pin10"
         to=".J5 > .pin8"
         thickness={0.18}
       />
 
       <trace
-        name="RECOVERY_SWITCH_GROUND"
+        name="RECOVERY_SWITCH_GROUND" routingPhaseIndex={11}
         from=".U1 > .pin5"
         to=".C1 > .pin2"
         thickness={0.2}

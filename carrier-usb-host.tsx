@@ -24,7 +24,7 @@ export function UsbHostPort() {
       <A_676430910 name="J10" pcbX={9} pcbY={31.2} pcbRotation={180} schX={10} schY={0} />
       <TPS2553DBVR name="U13" noConnect={["pin4"]} pcbX={-3} pcbY={34} schX={-7} schY={0} />
       <USBLC6_2SC6 name="U19" pcbX={-1.35} pcbY={29.9} schX={4} schY={0} />
-      <CL05B104KB54PNC name="C26" schOrientation="vertical" pcbX={-4} pcbY={36.5} schX={-12} schY={2} />
+      <CL05B104KB54PNC name="C26" schOrientation="vertical" pcbX={-0.15} pcbY={34.35} pcbRotation={90} schX={-12} schY={2} />
       <CL05B104KB54PNC name="C27" schOrientation="vertical" pcbX={-4.35} pcbY={29.2} schX={-2.5} schY={2} />
       <RYHV10V150UF6_5 name="C30" schRotation={270} pcbX={23} pcbY={38.5} schX={0.5} schY={2} />
       <resistor
