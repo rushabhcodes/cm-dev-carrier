@@ -32,7 +32,7 @@ const debugNets = {
 export function UsbDebug() {
   return (
     <schematicsheet name="USB_Debug" displayName="USB-C serial console" sheetIndex={2}>
-      <TYPE_C_31_M_12 name="J6" noConnect={["pin5", "pin11"]} pcbX={-36.85} pcbY={-14} pcbRotation={270} schX={-11} schY={2} />
+      <TYPE_C_31_M_12 name="J6" noConnect={["pin5", "pin11"]} pcbX={-36.85} pcbY={-16} pcbRotation={270} schX={-11} schY={2} />
       <USBLC6_2SC6 name="U6" pcbX={-31.25} pcbY={-14} schX={-6} schY={2} />
       <CH340C name="U3" noConnect={["pin7", "pin8", "pin9", "pin10", "pin11", "pin12", "pin13", "pin14"]} pcbX={-25} pcbY={-17.5} pcbRotation={90} schX={0} schY={2} />
       <AP2112K_3_3TRG1 name="U4" noConnect={["pin4"]} pcbX={-34.5} pcbY={-5.5} schX={-8} schY={-5} />

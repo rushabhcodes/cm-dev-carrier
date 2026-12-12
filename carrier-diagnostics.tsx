@@ -17,7 +17,7 @@ export function PowerDiagnostics() {
     <schematicsheet name="Carrier_Diagnostics" displayName="CM4 current and status diagnostics" sheetIndex={11}>
       <schematicsection name="cm4-current" displayName="CM4 current measurement" />
       <schematicsection name="status-leds" displayName="Power and activity indicators" />
-      <net name="SYS_5V" nominalTraceWidth={1.2} />
+      <net name="SYS_5V" routingPhaseIndex={7} nominalTraceWidth={0.8} />
       <WSLP2512R0100FEA
         name="R56" schSectionName="cm4-current" tolerance="1%" pcbX={-32.5} pcbY={2.1} pcbRotation={180} schX={-7} schY={4}
       />
@@ -28,27 +28,27 @@ export function PowerDiagnostics() {
       <resistor name="R59" schSectionName="status-leds" resistance="2.2k" footprint="0603" pcbX={35.4} pcbY={30.3} schX={5} schY={4} />
       <resistor name="R60" schSectionName="status-leds" schRotation={270} resistance="1k" footprint="0603" pcbX={38} pcbY={39} schX={5} schY={-1} />
 
-      <trace name="SYS_5V_LINKS" from=".R55 > .pin2" to=".R54 > .pin2" thickness={1.2} />
+      <trace name="SYS_5V_LINKS" routingPhaseIndex={12} from=".R55 > .pin2" to=".R54 > .pin2" thickness={1.2} />
       <trace
-        name="SYS_5V_TO_SHUNT"
+        name="SYS_5V_TO_SHUNT" routingPhaseIndex={12}
         from=".R54 > .pin2"
         to=".R56 > .pin1"
         thickness={1.2}
       />
       <trace
-        name="CM4_5V_FROM_SHUNT"
+        name="CM4_5V_FROM_SHUNT" routingPhaseIndex={12}
         from=".TP1 > .pin1"
         to=".R56 > .pin2"
         thickness={1.8}
       />
       <trace
-        name="CM4_SHUNT_SENSE_POS"
+        name="CM4_SHUNT_SENSE_POS" routingPhaseIndex={12}
         from=".TP5 > .pin1"
         to=".R56 > .pin1"
         thickness={0.18}
       />
       <trace
-        name="CM4_SHUNT_SENSE_NEG"
+        name="CM4_SHUNT_SENSE_NEG" routingPhaseIndex={12}
         from=".TP6 > .pin1"
         to=".R56 > .pin2"
         thickness={0.18}

@@ -41,8 +41,8 @@ const capacitors: readonly (PassivePlacement & { rating: string })[] = [
   { name: "C36", value: "1uF", rating: "16V", footprint: "0603", x: -29.6, y: -37.2, schX: -12, schY: 5 },
   { name: "C37", value: "1uF", rating: "16V", footprint: "0603", x: -25.8, y: -37.2, schX: -10, schY: 5 },
   { name: "C38", value: "100nF", rating: "50V", footprint: "0603", x: -23, y: -34.4, schX: 6, schY: -5 },
-  { name: "C39", value: "1uF", rating: "50V", footprint: "0603", x: -21.5, y: -37.4, schX: 16, schY: 3 },
-  { name: "C40", manufacturerPartNumber: "CC0603KRX7R9BB332", jlcpcb: "C107088", value: "3.3nF", rating: "50V", footprint: "0603", x: -20, y: -35.4, schX: 8.5, schY: -5 },
+  { name: "C39", value: "1uF", rating: "50V", footprint: "0603", x: -18.6, y: -36.7, schX: 16, schY: 3 },
+  { name: "C40", manufacturerPartNumber: "CC0603KRX7R9BB332", jlcpcb: "C107088", value: "3.3nF", rating: "50V", footprint: "0603", x: -17.8, y: -34.3, schX: 8.5, schY: -5 },
   { name: "C41", value: "1nF", rating: "50V", footprint: "0603", x: -23.8, y: -32.1, schX: 11, schY: -5 },
 ]
 

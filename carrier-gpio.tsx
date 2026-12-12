@@ -34,8 +34,9 @@ export function GpioHeader() {
         name="J14"
         doNotPlace
         manufacturerPartNumber="TSW-120-07-G-D"
-        pcbX={6}
-        pcbY={-39.5}
+        pcbX={-45}
+        pcbY={16.5}
+        pcbRotation={90}
         pinLabels={pinLabels}
         noConnect={["pin2", "pin4"]}
         schPinArrangement={{

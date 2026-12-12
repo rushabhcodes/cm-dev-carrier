@@ -1,5 +1,10 @@
 {
   "$schema": "https://cdn.jsdelivr.net/npm/@tscircuit/cli/types/tscircuit.config.schema.json",
-  "buildCommand": "tsci build index.circuit.tsx --preview-images --system-svgs",
-  "ignoredFiles": ["layout/**", "dist/**", ".tscircuit/**", ".tscircuit-build-history/**"]
+  "buildCommand": "npx --yes --package=bun@1.4.5 bun ./node_modules/.bin/tsci build index.circuit.tsx --preview-images --system-svgs",
+  "ignoredFiles": [
+    "layout/**",
+    "dist/**",
+    ".tscircuit/**",
+    ".tscircuit-build-history/**"
+  ]
 }

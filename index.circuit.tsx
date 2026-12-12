@@ -112,7 +112,7 @@ function Cm4Receptacle({ name, firstPin, pcbX }: {
 function ModuleConnections({ name, firstPin }: { name: string; firstPin: 1 | 101 }) {
   return contactNumbers.flatMap((pin) => {
     const signal = cm4Signals[firstPin + pin - 2]
-    const manualGroundEscape = firstPin === 101 && (pin === 50 || pin === 74)
+    const manualGroundEscape = firstPin === 101 && [8, 50, 67, 74].includes(pin)
     const net = signal === "5V_IN" || manualGroundEscape ? undefined : wiredSignals[signal]
     return net ? [
       <Fragment key={pin}>
@@ -122,20 +122,118 @@ function ModuleConnections({ name, firstPin }: { name: string; firstPin: 1 | 101
   })
 }
 
+// Each batch groups GPIO connections whose direct endpoint spans do not cross.
+const gpioRoutingGroups = [
+  { phase: 3, signals: ["GPIO10", "GPIO11", "GPIO14", "GPIO18", "GPIO19", "GPIO22", "GPIO6", "GPIO9", "ID_SD"] },
+  { phase: 4, signals: ["GPIO12", "GPIO16", "GPIO17", "GPIO2", "GPIO20", "GPIO21", "GPIO27", "GPIO4", "GPIO8"] },
+  { phase: 6, signals: ["GPIO13", "GPIO15", "GPIO23", "GPIO25", "GPIO26", "GPIO3", "GPIO5", "GPIO7", "ID_SC"] },
+  { phase: 13, signals: ["GPIO24"] },
+] as const
+
 export default function Carrier() {
   return (
-    <board routeRemaining width={85} height={86} layers={4} pcbStyle={{ viaPadDiameter: 0.55, viaHoleDiameter: 0.3 }}>
+    <board
+      routeRemaining
+      layers={4}
+      pcbStyle={{ viaPadDiameter: 0.55, viaHoleDiameter: 0.3 }}
+      outline={[
+        { x: -42.5, y: -43 },
+        { x: 42.5, y: -43 },
+        { x: 42.5, y: 43 },
+        { x: -48.5, y: 43 },
+        { x: -48.5, y: -9.5 },
+        { x: -42.5, y: -9.5 },
+      ]}
+    >
       <CarrierSystem />
-      <net name="CM4_5V" nominalTraceWidth={0.25} />
-      <net name="GND" />
-      <net name="SD_CLK" routingPhaseIndex={0} />
-      <net name="SD_CMD" routingPhaseIndex={0} />
-      <net name="SD_DAT0" routingPhaseIndex={0} />
-      <net name="SD_DAT1" routingPhaseIndex={0} />
-      <net name="SD_DAT2" routingPhaseIndex={0} />
-      <net name="SD_DAT3" routingPhaseIndex={0} />
-      <net name="CM4_GPIO_3V3" />
-      <net name="CM4_nRPIBOOT" />
+      <net name="CM4_5V" routingPhaseIndex={8} nominalTraceWidth={0.25} />
+      <net name="GND" routingPhaseIndex={0} />
+      <net name="ETH_P0_P" routingPhaseIndex={5} />
+      <net name="ETH_P0_N" routingPhaseIndex={5} />
+      <net name="ETH_P1_P" routingPhaseIndex={5} />
+      <net name="ETH_P1_N" routingPhaseIndex={5} />
+      <net name="ETH_P2_P" routingPhaseIndex={5} />
+      <net name="ETH_P2_N" routingPhaseIndex={5} />
+      <net name="ETH_P3_P" routingPhaseIndex={5} />
+      <net name="ETH_P3_N" routingPhaseIndex={5} />
+      <net name="CM4_USB_DP" routingPhaseIndex={5} />
+      <net name="CM4_USB_DM" routingPhaseIndex={5} />
+      <net name="USB_HOST_DP" routingPhaseIndex={5} />
+      <net name="USB_HOST_DM" routingPhaseIndex={5} />
+      <net name="RECOVERY_DP" routingPhaseIndex={5} />
+      <net name="RECOVERY_DM" routingPhaseIndex={5} />
+      <net name="DEBUG_DP" routingPhaseIndex={5} />
+      <net name="DEBUG_DM" routingPhaseIndex={5} />
+      <net name="PD_VBUS_RAW" routingPhaseIndex={7} />
+      <net name="SD_CARD_VDD" routingPhaseIndex={9} />
+      <net name="RECOVERY_VBUS" routingPhaseIndex={9} />
+      <net name="USB_HOST_VBUS" routingPhaseIndex={9} />
+      <net name="DEBUG_VBUS" routingPhaseIndex={9} />
+      <net name="DEBUG_3V3" routingPhaseIndex={9} />
+      {gpioRoutingGroups.map(({ signals, phase }) =>
+        signals.map((signal) => (
+          <Fragment key={signal}>
+            <net name={gpioModuleNets[signal]} routingPhaseIndex={phase} />
+          </Fragment>
+        ))
+      )}
+      <net name="SD_CLK" routingPhaseIndex={1} />
+      <net name="SD_CMD" routingPhaseIndex={1} />
+      <net name="SD_DAT0" routingPhaseIndex={1} />
+      <net name="SD_DAT1" routingPhaseIndex={1} />
+      <net name="SD_DAT2" routingPhaseIndex={1} />
+      <net name="SD_DAT3" routingPhaseIndex={1} />
+      <net name="CM4_GPIO_3V3" routingPhaseIndex={8} />
+      <net name="PD_CC1" routingPhaseIndex={10} />
+      <net name="PD_CC2" routingPhaseIndex={10} />
+      <net name="PD_VBUS_SENSE" routingPhaseIndex={10} />
+      <net name="PD_DISCHARGE" routingPhaseIndex={10} />
+      <net name="PD_RESET" routingPhaseIndex={10} />
+      <net name="PD_VREG_1V2" routingPhaseIndex={10} />
+      <net name="PD_VREG_2V7" routingPhaseIndex={10} />
+      <net name="PD_I2C_SCL" routingPhaseIndex={10} />
+      <net name="PD_I2C_SDA" routingPhaseIndex={10} />
+      <net name="PD_SINK_ENABLE_N" routingPhaseIndex={10} />
+      <net name="PD_PDO3_N" routingPhaseIndex={10} />
+      <net name="PD_EFUSE_EN" routingPhaseIndex={10} />
+      <net name="PD_OVLO" routingPhaseIndex={10} />
+      <net name="PD_EFUSE_PG" routingPhaseIndex={10} />
+      <net name="PD_PGTH" routingPhaseIndex={10} />
+      <net name="PD_DVDT" routingPhaseIndex={10} />
+      <net name="PD_ILM" routingPhaseIndex={10} />
+      <net name="PD_ITIMER" routingPhaseIndex={10} />
+      <net name="BUCK_FB" routingPhaseIndex={10} />
+      <net name="BUCK_FEED_FORWARD" routingPhaseIndex={10} />
+      <net name="CM4_USB_ID" routingPhaseIndex={11} />
+      <net name="RECOVERY_CC1" routingPhaseIndex={11} />
+      <net name="RECOVERY_CC2" routingPhaseIndex={11} />
+      <net name="RECOVERY_VBUS_ABSENT" routingPhaseIndex={11} />
+      <net name="USB_MUX_DISABLE" routingPhaseIndex={11} />
+      <net name="USB_HOST_MODE" routingPhaseIndex={11} />
+      <net name="RECOVERY_SENSE" routingPhaseIndex={11} />
+      <net name="DEBUG_CC1" routingPhaseIndex={11} />
+      <net name="DEBUG_CC2" routingPhaseIndex={11} />
+      <net name="DEBUG_TX" routingPhaseIndex={11} />
+      <net name="DEBUG_RX" routingPhaseIndex={11} />
+      <net name="DEBUG_TX_CM4" routingPhaseIndex={11} />
+      <net name="DEBUG_RX_CM4" routingPhaseIndex={11} />
+      <net name="USB_RECOVERY_MODE" routingPhaseIndex={11} />
+      <net name="RECOVERY_VBUS_PRESENT" routingPhaseIndex={11} />
+      <net name="USB_HOST_ACTIVE" routingPhaseIndex={11} />
+      <net name="USB_RECOVERY_ACTIVE" routingPhaseIndex={11} />
+      <net name="USB_ID_DRIVE" routingPhaseIndex={11} />
+      <net name="USB_HOST_ILIM" routingPhaseIndex={11} />
+      <net name="CM4_nRPIBOOT" routingPhaseIndex={12} />
+      <net name="ETH_LED_ACTIVITY_N" routingPhaseIndex={12} />
+      <net name="ETH_LED_SPEED_N" routingPhaseIndex={12} />
+      <net name="CM4_ACTIVITY_N" routingPhaseIndex={12} />
+      <net name="SD_PWR_ON" routingPhaseIndex={12} />
+      <net name="CM4_RUN_PG" routingPhaseIndex={12} />
+      <net name="ETH_PHY_CT" routingPhaseIndex={12} />
+      <net name="ETH_GREEN_K" routingPhaseIndex={12} />
+      <net name="ETH_YELLOW_K" routingPhaseIndex={12} />
+      <net name="STATUS_5V_LED" routingPhaseIndex={12} />
+      <net name="STATUS_ACT_LED" routingPhaseIndex={12} />
 
       <schematicsheet name="CM4" displayName="CM4 connectors and power distribution" sheetIndex={0}>
         <Cm4Receptacle name="J1" firstPin={1} pcbX={-16.96} />
@@ -181,6 +279,7 @@ export default function Carrier() {
           <Fragment key={pin}>
             <trace
               name={`CM4_POWER_CONTACT_${pin}`}
+              routingPhaseIndex={12}
               from={`.J1 > .pin${pin}`}
               to=".TP1 > .pin1"
               thickness={0.2}
@@ -193,13 +292,27 @@ export default function Carrier() {
         <Cm4Receptacle name="J2" firstPin={101} pcbX={16.96} />
         <ModuleConnections name="J2" firstPin={101} />
         <trace
-          name="CM4_J2_GROUND_ESCAPE_50"
+          name="CM4_J2_GROUND_ESCAPE_8"
+          routingPhaseIndex={1}
+          from=".J2 > .pin8"
+          to=".J2 > .pin14"
+          thickness={0.15}
+        />
+        <trace
+          name="CM4_J2_GROUND_ESCAPE_67"
+          routingPhaseIndex={1}
+          from=".J2 > .pin67"
+          to=".J2 > .pin61"
+          thickness={0.15}
+        />
+        <trace
+          name="CM4_J2_GROUND_ESCAPE_50" routingPhaseIndex={12}
           from=".J2 > .pin50"
           to=".J2 > .pin56"
           thickness={0.15}
         />
         <trace
-          name="CM4_J2_GROUND_ESCAPE_74"
+          name="CM4_J2_GROUND_ESCAPE_74" routingPhaseIndex={12}
           from=".J2 > .pin74"
           to=".J2 > .pin80"
           thickness={0.15}
@@ -218,13 +331,13 @@ export default function Carrier() {
       <PowerDiagnostics />
 
       <trace
-        name="CM4_USB_DM_ROUTE"
+        name="CM4_USB_DM_ROUTE" routingPhaseIndex={11}
         from=".J2 > .pin3"
         to=".U1 > .pin7"
         thickness={0.18}
       />
       <trace
-        name="CM4_USB_DP_ROUTE"
+        name="CM4_USB_DP_ROUTE" routingPhaseIndex={11}
         from=".J2 > .pin5"
         to=".U1 > .pin8"
         thickness={0.18}
